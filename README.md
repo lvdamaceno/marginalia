@@ -295,7 +295,7 @@ Use a opção de instalação do navegador Chrome/Edge; no Safari do iPhone/iPad
 
 [Me presenteie com um livro pelo GitHub Sponsors](https://github.com/sponsors/lvdamaceno).
 
-Desenvolvido por [Damaceno Tech](https://damacenotech.com.br/#).
+Desenvolvido por [DMCN Tech](https://damacenotech.com.br/#).
 
 ## Conteúdo e direitos
 
