@@ -94,3 +94,8 @@
 .sponsor-link{display:inline-flex;align-items:center;gap:7px;margin-top:8px;color:var(--green);background:#fffefa;border:1px solid #9cad9d;border-radius:5px;padding:8px 12px;font-size:13px;font-weight:700;text-decoration:none;max-width:100%}
 .sponsor-link:hover{background:#edf3ea;border-color:#698573}
 .sponsor-link svg{color:#a26838;flex:none}
+
+/* Assinatura institucional, com o mesmo acabamento do rodapé. */
+.footer-credit{display:flex;justify-content:center;text-align:center;margin-top:22px;padding-top:16px;border-top:1px solid #d0d4c8;font-size:12px;color:#53675b}
+.footer-credit a{font-size:inherit;font-weight:750;color:var(--green);text-decoration:none;text-underline-offset:3px}
+.footer-credit a:hover{text-decoration:underline}
