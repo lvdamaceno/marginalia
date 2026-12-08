@@ -17,6 +17,7 @@
 <script defer src="dados.js"></script>
 <script defer src="jornada.js"></script>
 <script defer src="tema.js"></script>
+<script defer src="menu.js"></script>
 <script defer src="pwa.js"></script>
 </head>
 <body class="calculator-page">
@@ -24,7 +25,8 @@
 <header class="topbar">
   <div class="shell top-inner">
     <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M3 7c5-2 9-1 13 3 4-4 8-5 13-3v19c-5-2-9-1-13 2-4-3-8-4-13-2V7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M16 10v17M7 12l5 1M7 16l5 1M20 13l5-1M20 17l5-1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>Biblioteca<span class="brand-dot">.</span><small>JORNADA INTELECTUAL</small></span></a>
-    <nav class="top-actions" aria-label="Menu principal"><button type="button" id="install-app" class="install-app" hidden>Instalar app</button><a href="index.html#catalogo" class="toplink">Explorar acervo</a><a href="dashboard.html" class="toplink">Minha jornada</a><a href="diario.html" class="toplink">Diário</a><a href="mapa.html" class="toplink">Mapa</a><a href="linha-do-tempo.html" class="toplink" aria-current="page">Linha do tempo</a><a href="calculadora.html" class="toplink">Calculadora</a><a href="personalizar.html" class="toplink">Personalizar lista</a><button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">☾ Tema escuro</button></nav>
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-controls="main-menu" aria-expanded="false" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path class="menu-lines" d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="menu-cross" d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Menu</span></button>
+    <nav id="main-menu" class="top-actions" aria-label="Menu principal"><a href="index.html#catalogo" class="toplink">Explorar acervo</a><a href="dashboard.html" class="toplink">Minha jornada</a><a href="diario.html" class="toplink">Diário</a><a href="mapa.html" class="toplink">Mapa</a><a href="linha-do-tempo.html" class="toplink" aria-current="page">Linha do tempo</a><a href="calculadora.html" class="toplink">Calculadora</a><a href="personalizar.html" class="toplink">Personalizar lista</a><button type="button" id="install-app" class="install-app" hidden>Instalar app</button><button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">☾ Tema escuro</button></nav>
   </div>
 </header>
 <main id="inicio"><section id="conteudo" class="shell calculator journey-page"><div class="calc-heading"><p class="kicker">OS LIVROS NA HISTÓRIA</p><h1>Linha do tempo.</h1><p class="muted">Explore o acervo pela cronologia das obras, sem alterar a ordem recomendada de leitura.</p></div><p class="calc-note" id="data-warning" role="status"></p>

@@ -1,6 +1,6 @@
 # Biblioteca — Jornada Intelectual
 
-Uma biblioteca estática, responsiva e personalizável, com 65 livros em 10 etapas de leitura. Projeto em HTML, CSS e JavaScript puro, sem backend, banco de dados, API paga ou dependências de build. Hospedagem no GitHub Pages e suporte PWA.
+Uma biblioteca estática, mobile first e personalizável, com 65 livros em 10 etapas de leitura. Projeto em HTML, CSS e JavaScript puro, sem backend, banco de dados, API paga ou dependências de build. Hospedagem no GitHub Pages e suporte PWA.
 
 **[Acessar a biblioteca](https://lvdamaceno.github.io/biblioteca-jornada-intelectual/)** · [Minha jornada](https://lvdamaceno.github.io/biblioteca-jornada-intelectual/dashboard.html) · [Diário](https://lvdamaceno.github.io/biblioteca-jornada-intelectual/diario.html)
 
@@ -38,6 +38,13 @@ Se estiver num fork, abra o arquivo pela primeira coluna e clique no lápis no s
 | [Linha do tempo](https://lvdamaceno.github.io/biblioteca-jornada-intelectual/linha-do-tempo.html) | Consultar as obras em ordem histórica, com filtro por etapa. |
 | [Calculadora](https://lvdamaceno.github.io/biblioteca-jornada-intelectual/calculadora.html) | Estimar o tempo total e por etapa, com base nas páginas e no ritmo de leitura. |
 | [Personalizar lista](https://lvdamaceno.github.io/biblioteca-jornada-intelectual/personalizar.html) | Copiar um prompt para gerar uma biblioteca própria com IA e ver como configurar os arquivos no GitHub. |
+
+## Uso no celular
+
+- Menu superior compacto e fixo durante a rolagem, com acesso a todas as páginas, ao tema e à instalação PWA quando disponível. Toque em **Menu** para abrir ou fechar a navegação.
+- Catálogo com capas, informações e resumos em largura confortável; botões e campos maiores para toque e filtros avançados recolhíveis em **Mais filtros**.
+- Dashboard, diário, mapa, linha do tempo, calculadora e guia de personalização adaptados a telas pequenas. Em telas largas, o menu completo continua disponível.
+- A aparência original, os dados no GitHub e o funcionamento offline continuam preservados.
 
 ## Recursos
 
