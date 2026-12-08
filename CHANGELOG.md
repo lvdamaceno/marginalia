@@ -1,5 +1,8 @@
 # Histórico de versões
 
+## 3.1.0 — 2026-12-08
+- Acervo com cartões minimizados: ficam abertos só os livros em leitura (ou o primeiro da lista). **Ver mais** abre os demais.
+
 ## 3.0.2 — 2026-12-08
 - Correção: campos de data não ultrapassam mais o quadro no iPhone.
 
