@@ -5,7 +5,7 @@ importScripts('./livros.js');
 
 const SCOPE = self.registration.scope;
 const PREFIX = 'biblioteca:' + SCOPE + ':';
-const CACHE = PREFIX + 'v9';
+const CACHE = PREFIX + 'v10';
 const SHELL = [
   './', 'index.html', 'calculadora.html', 'personalizar.html', 'dashboard.html', 'diario.html', 'mapa.html', 'linha-do-tempo.html', 'personalizar.js', 'dados.js', 'jornada.js', 'tema.js', 'etapas.json', 'diario.json', 'metas.json', 'estilo.css', 'app.js', 'livros.js', 'progresso.json',
   'manifest.webmanifest', 'pwa.js', 'favicon.ico', 'favicon-32.png', 'icons/damacenotech-icone-roxo.webp', 'icons/icon-192.png', 'icons/icon-512.png',
