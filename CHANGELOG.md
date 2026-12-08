@@ -1,5 +1,8 @@
 # Histórico de versões
 
+## 3.0.1 — 2026-12-08
+- Novo ícone: marcador de página com a inicial M.
+
 ## 3.0.0 — 2026-12-08
 - O projeto passa a se chamar **Marginália**, com logotipo, ícones e imagens novos.
 - Novo endereço: https://lvdamaceno.github.io/marginalia/ (é preciso reinstalar o app e reativar o lembrete).
