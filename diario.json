@@ -1,3 +1,17 @@
 {
-  "registros": []
+  "registros": [
+    {
+      "id": 1,
+      "inicio": "",
+      "conclusao": "2026-12-08",
+      "avaliacao": 0,
+      "paginasLidas": 0,
+      "ideias": [],
+      "citacoes": [],
+      "concordo": "",
+      "discordo": "",
+      "reflexoes": "",
+      "relacoes": []
+    }
+  ]
 }
