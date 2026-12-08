@@ -163,16 +163,16 @@
 @media(max-width:850px){.top-actions{justify-content:flex-start}.advanced-filters{grid-template-columns:repeat(3,minmax(0,1fr))}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:580px){.advanced-filters,.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.journey-grid,.map-grid,.stage-progress-grid{grid-template-columns:1fr}.timeline-entry{grid-template-columns:1fr;gap:4px;padding:15px}.metric{padding:13px}.top-actions{gap:8px 12px}.toplink{font-size:12px}.book-facts{grid-template-columns:1fr}.book-details{font-size:12px}}
 /* Tema escuro é uma preferência local; o conteúdo permanece no GitHub. */
-:root[data-theme="dark"]{color-scheme:dark;--ink:#e7e5d9;--muted:#b5c0b4;--green:#b7d0b8;--gold:#e2b878;--paper:#182521;--line:#40534a;--card:#22352e}
-[data-theme="dark"] .topbar,[data-theme="dark"] .footer{background:#1e3029;color:var(--muted);border-color:var(--line)}
+:root[data-theme="dark"]{color-scheme:dark;--ink:#eae8e1;--muted:#bcbcb4;--green:#b7d0b8;--gold:#e2b878;--paper:#20201e;--line:#45453f;--card:#2b2b28}
+[data-theme="dark"] .topbar,[data-theme="dark"] .footer{background:#272724;color:var(--muted);border-color:var(--line)}
 [data-theme="dark"] .hero{background:#102c26;color:#faf5e9}
 [data-theme="dark"] .calc-result{background:#102c26;color:#faf5e9}
 [data-theme="dark"] .footer-credit{color:var(--muted);border-color:var(--line)}
-[data-theme="dark"] .reading-progress,[data-theme="dark"] .custom-note{background:#253e32;border-color:#486b52;color:var(--ink)}
+[data-theme="dark"] .reading-progress,[data-theme="dark"] .custom-note{background:#30332d;border-color:#53564c;color:var(--ink)}
 [data-theme="dark"] .progress-label,[data-theme="dark"] .progress-hint,[data-theme="dark"] .author,[data-theme="dark"] .summary,[data-theme="dark"] .source{color:var(--muted)}
-[data-theme="dark"] .steps a,[data-theme="dark"] .amazon,[data-theme="dark"] .sponsor-link,[data-theme="dark"] .topic-tag{color:var(--green);background:#263c31;border-color:#486b52}
+[data-theme="dark"] .steps a,[data-theme="dark"] .amazon,[data-theme="dark"] .sponsor-link,[data-theme="dark"] .topic-tag{color:var(--green);background:#30332d;border-color:#53564c}
 [data-theme="dark"] .steps a[aria-current="true"]{background:#9ab89e;color:#172c23}
-[data-theme="dark"] .mini-action:hover,[data-theme="dark"] .theme-toggle:hover{background:#304a3a}
+[data-theme="dark"] .mini-action:hover,[data-theme="dark"] .theme-toggle:hover{background:#3b4036}
 [data-theme="dark"] .calc-complete{color:#9fcea8}
 [data-theme="dark"] .status-lido{color:#c4e5ca;background:#2a4934;border-color:#53765b}
 [data-theme="dark"] .status-reler{color:#f0d5a4;background:#4c3c25;border-color:#947545}
