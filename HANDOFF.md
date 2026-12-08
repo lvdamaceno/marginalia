@@ -116,6 +116,6 @@ Validação automática: GitHub Actions, workflow **Validar biblioteca**, em pus
 ### Versão 2.3.0 — edição pelo site
 
 - Status no acervo (`setBookStatus` em `dados.js`), formulário do diário e metas (`jornada.js`). Catálogo e etapas seguem editados no GitHub.
-- Gravação coberta por testes com repositório simulado. Layout conferido a 375px no Chrome headless. Falta testar no aparelho com o token real.
+- Gravação coberta por testes com repositório simulado. Layout conferido a 375px no Chrome headless. Gravação testada pelo autor no aparelho com o token real em 8/12/2026.
 
 Para dar continuidade, leia este arquivo e o README, consulte o estado atual de `main`, preserve os registros pessoais e aplique mudanças pequenas e verificáveis. Não recrie o projeto do zero.
