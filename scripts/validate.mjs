@@ -27,6 +27,9 @@ for(const key of ['inicio','conclusao'])if(r[key])assert(/^\d{4}-\d{2}-\d{2}$/.t
 if(r.inicio&&r.conclusao)assert(r.conclusao>=r.inicio,'Conclusão antes do início');
 }
 const m=json('metas.json');for(const key of ['mensal','anual','paginasPorDia','diasPorSemana'])assert(Number.isInteger(m[key])&&m[key]>0,key+' inválido');assert(m.diasPorSemana<=7);
+const h=json('habito.json');assert(h.dias&&typeof h.dias==='object','habito.json sem dias');
+for(const [day,value] of Object.entries(h.dias))assert(/^\d{4}-\d{2}-\d{2}$/.test(day)&&!isNaN(Date.parse(day))&&new Date(day).toISOString().slice(0,10)===day&&typeof value==='boolean','Hábito inválido: '+day);
+const l=json('lembrete.json');assert(typeof l.ativo==='boolean'&&Number.isInteger(l.hora)&&l.hora>=0&&l.hora<=23&&typeof l.chavePublica==='string','lembrete.json inválido');new Intl.DateTimeFormat('pt-BR',{timeZone:l.fuso});
 for(const file of readdirSync('.').filter(x=>x.endsWith('.js')))execFileSync(process.execPath,['--check',file]);
 const shell=vm.runInNewContext(read('sw.js').match(/const SHELL = \[[\s\S]*?\];/)[0]+'\nSHELL');
 for(const f of shell)assert(existsSync(f),'Arquivo de cache ausente: '+f);

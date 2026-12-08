@@ -5,9 +5,9 @@ importScripts('./livros.js');
 
 const SCOPE = self.registration.scope;
 const PREFIX = 'biblioteca:' + SCOPE + ':';
-const CACHE = PREFIX + 'v14';
+const CACHE = PREFIX + 'v15';
 const SHELL = [
-  './', 'index.html', 'calculadora.html', 'personalizar.html', 'dashboard.html', 'diario.html', 'mapa.html', 'linha-do-tempo.html', 'personalizar.js', 'dados.js', 'jornada.js', 'tema.js', 'menu.js', 'etapas.json', 'diario.json', 'metas.json', 'estilo.css', 'app.js', 'livros.js', 'progresso.json',
+  './', 'index.html', 'calculadora.html', 'personalizar.html', 'dashboard.html', 'diario.html', 'habito.html', 'habito.js', 'habito.json', 'lembrete.json', 'mapa.html', 'linha-do-tempo.html', 'personalizar.js', 'dados.js', 'jornada.js', 'tema.js', 'menu.js', 'etapas.json', 'diario.json', 'metas.json', 'estilo.css', 'app.js', 'livros.js', 'progresso.json',
   'manifest.webmanifest', 'pwa.js', 'favicon.ico', 'favicon-32.png', 'icons/damacenotech-icone-roxo.webp', 'icons/icon-192.png', 'icons/icon-512.png',
   'icons/maskable-512.png', 'icons/apple-touch-icon.png'
 ];
@@ -77,4 +77,17 @@ self.addEventListener('fetch', event => {
     return;
   }
   event.respondWith(freshOrCached(request));
+});
+
+self.addEventListener('push', event => {
+  let data = {};
+  try { data = event.data?.json() ?? {}; } catch { /* usa o texto padrão */ }
+  event.waitUntil(self.registration.showNotification(data.title || 'Você leu hoje?', {
+    body: data.body || 'Toque para marcar o dia.', icon: 'icons/icon-192.png', tag: 'lembrete-leitura'
+  }));
+});
+
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  event.waitUntil(self.clients.openWindow(localURL('habito.html')));
 });

@@ -1,0 +1,42 @@
+name: Lembrete de leitura
+on:
+  schedule:
+    - cron: '7 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lembrete
+jobs:
+  lembrete:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - id: checar
+        run: node scripts/lembrete.cjs checar >> "$GITHUB_OUTPUT"
+        env:
+          MANUAL: ${{ github.event_name == 'workflow_dispatch' }}
+      # O marcador no cache evita mais de um lembrete no mesmo dia.
+      - id: enviado
+        if: steps.checar.outputs.enviar == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: .lembrete-enviado
+          key: lembrete-${{ steps.checar.outputs.data }}
+          lookup-only: true
+      - if: steps.checar.outputs.enviar == 'true' && (github.event_name == 'workflow_dispatch' || steps.enviado.outputs.cache-hit != 'true')
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts --prefix "$RUNNER_TEMP/push" web-push@3.6.7
+          NODE_PATH="$RUNNER_TEMP/push/node_modules" node scripts/lembrete.cjs enviar
+          date > .lembrete-enviado
+        env:
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          PUSH_SUBSCRIPTION: ${{ secrets.PUSH_SUBSCRIPTION }}
+      - if: github.event_name == 'schedule' && steps.checar.outputs.enviar == 'true' && steps.enviado.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .lembrete-enviado
+          key: lembrete-${{ steps.checar.outputs.data }}

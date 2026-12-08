@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 2.2.0 — 2026-12-08
+- Página Hábito: marcação diária (li / não li) gravada no GitHub, quadro anual de quadradinhos e relatórios.
+- Lembrete diário por notificação push, enviado pelo GitHub Actions.
+
 ## 2.1.0 — 2026-12-08
 - Layout mobile first nas sete páginas, com menu compacto, fixo e acessível em telas menores.
 - Catálogo otimizado para leitura e toque, filtros avançados recolhíveis e controles com áreas de toque maiores.

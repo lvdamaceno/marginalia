@@ -309,3 +309,16 @@
   }
 }
 @media print{.filter-disclosure{display:none!important}}
+
+/* Hábito de leitura */
+.heat-scroll{overflow-x:auto;padding:6px 0}
+.heatmap{display:grid;grid-template-rows:14px repeat(7,13px);grid-auto-columns:13px;gap:3px;width:max-content;padding:2px}
+.heat{width:13px;height:13px;min-height:0;padding:0;border:1px solid var(--line);border-radius:3px;cursor:pointer}
+.heat-blank{background:var(--paper)}.heat-read{background:#2f8f4e;border-color:#2f8f4e}.heat-missed{background:#d9826b;border-color:#d9826b}
+.heat-today{outline:2px solid var(--ink)}.heat:disabled{opacity:.35;cursor:default}
+.heat-legend .heat{display:inline-block;vertical-align:-2px;margin-left:8px;cursor:default}
+.habit-table{width:100%;border-collapse:collapse;font-size:13px}
+.habit-table th,.habit-table td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.habit-subscription{height:auto;padding:10px 12px}
+.guide-action:disabled{opacity:.5}button.guide-action{cursor:pointer;font-family:inherit}
+.heat-month{font-size:10px;color:var(--muted);white-space:nowrap}

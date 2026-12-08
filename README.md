@@ -37,6 +37,7 @@ Se estiver num fork, abra o arquivo pela primeira coluna e clique no lápis no s
 | [Mapa do conhecimento](https://lvdamaceno.github.io/biblioteca-jornada-intelectual/mapa.html) | Explorar áreas, livros, autores, conceitos e conexões calculadas por temas compartilhados. |
 | [Linha do tempo](https://lvdamaceno.github.io/biblioteca-jornada-intelectual/linha-do-tempo.html) | Consultar as obras em ordem histórica, com filtro por etapa. |
 | [Calculadora](https://lvdamaceno.github.io/biblioteca-jornada-intelectual/calculadora.html) | Estimar o tempo total e por etapa, com base nas páginas e no ritmo de leitura. |
+| [Hábito](https://lvdamaceno.github.io/biblioteca-jornada-intelectual/habito.html) | Marcar se leu em cada dia, ver o quadro anual e relatórios, e configurar o lembrete diário. |
 | [Personalizar lista](https://lvdamaceno.github.io/biblioteca-jornada-intelectual/personalizar.html) | Copiar um prompt para gerar uma biblioteca própria com IA e ver como configurar os arquivos no GitHub. |
 
 ## Uso no celular
@@ -74,7 +75,20 @@ Se estiver num fork, abra o arquivo pela primeira coluna e clique no lápis no s
 4. Atualize o diário conforme avança. Ao concluir, preencha a data de conclusão, a avaliação se desejar e mova o ID para `lidos` em `progresso.json`.
 5. Abra **Minha jornada** para acompanhar as metas, o tempo restante e o progresso.
 
-Em cada edição no GitHub, clique em **Commit changes**, confirme na branch `main` e aguarde a publicação. Se estiver trabalhando em um fork, edite os arquivos do seu repositório. O site não tem formulário que grave dados no GitHub — os JSONs são a fonte de verdade.
+Em cada edição no GitHub, clique em **Commit changes**, confirme na branch `main` e aguarde a publicação. Se estiver trabalhando em um fork, edite os arquivos do seu repositório. Os JSONs são a fonte de verdade; apenas a página **Hábito** grava no GitHub (veja abaixo).
+
+## Hábito diário e lembrete
+
+A página **Hábito** grava cada dia em [`habito.json`](habito.json) pela API do GitHub. É a única página que escreve no repositório e, para isso, pede um token *fine-grained* limitado a este repositório, com **Contents: Read and write**. O token fica no `localStorage` do navegador, que é compartilhado com todos os sites em `<usuário>.github.io`; não use em aparelho de terceiros. Como o repositório é público, o histórico também é.
+
+Para ativar o lembrete (padrão: 20h de Brasília):
+
+1. No computador, com o `gh` autenticado: `node scripts/configurar-push.mjs`; depois faça commit e push de `lembrete.json`.
+2. No aparelho, abra **Hábito** e toque em **Ativar neste aparelho** (no iPhone, instale antes o app na tela de início).
+3. Salve o texto gerado no secret `PUSH_SUBSCRIPTION` do repositório.
+4. Teste em **Actions → Lembrete de leitura → Run workflow**.
+
+O agendamento do GitHub pode atrasar, e é desativado após 60 dias sem atividade em repositórios públicos.
 
 ## Como controlar o status dos livros
 

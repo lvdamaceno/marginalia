@@ -1,6 +1,6 @@
 # Handoff — Biblioteca / Jornada Intelectual
 
-> Documento de continuidade técnica para manutenção por desenvolvedores ou assistentes de IA. Última revisão: 8 de dezembro de 2026. Versão funcional: 2.1.0.
+> Documento de continuidade técnica para manutenção por desenvolvedores ou assistentes de IA. Última revisão: 8 de dezembro de 2026. Versão funcional: 2.2.0.
 
 ## 1. Projeto e objetivo
 
@@ -15,8 +15,8 @@
 
 1. Priorizar o celular: menu compacto, leitura confortável, campos grandes e navegação por toque. Manter desktop responsivo.
 2. Manter a paleta original: papel claro (`#f7f5ef`), verde escuro (`#173b33`) em destaques, dourado e cards claros. Tema escuro é opcional, neutro, e escolhido pelo usuário.
-3. Toda a aplicação deve permanecer estática, gratuita no GitHub Pages, sem backend, login, banco de dados, build obrigatório, API paga ou tokens no frontend.
-4. Os dados pessoais de leitura são editados diretamente no GitHub, não por armazenamento no navegador. Apenas a preferência visual pode persistir localmente.
+3. Toda a aplicação deve permanecer estática, gratuita no GitHub Pages, sem backend, login, banco de dados, build obrigatório, API paga ou tokens embutidos no código. Exceção aprovada: a página Hábito usa um token do próprio usuário, salvo só no navegador dele.
+4. Os dados pessoais de leitura são editados diretamente no GitHub, não por armazenamento no navegador. Apenas a preferência visual e o token da página Hábito podem persistir localmente. Só essa página grava no repositório (`habito.json` e `lembrete.json`), via API do GitHub.
 5. Não modificar o acervo nem os registros pessoais sem solicitação. Não publicar anotações sensíveis em repositório público.
 6. Manter PWA instalável, capas locais quando disponíveis, fallback de capa, links relativos (inclusive em forks/subdiretórios) e acessibilidade.
 
@@ -29,6 +29,9 @@
 | [diario.html](diario.html) | Diário e guia de preenchimento |
 | [mapa.html](mapa.html) | Mapa de conhecimento por temas |
 | [linha-do-tempo.html](linha-do-tempo.html) | Cronologia das obras |
+| [habito.html](habito.html) / [habito.js](habito.js) | Marcação diária, quadro de quadradinhos, relatórios e lembrete |
+| [habito.json](habito.json), [lembrete.json](lembrete.json) | Dias marcados; horário, fuso e chave pública do push |
+| [.github/workflows/lembrete.yml](.github/workflows/lembrete.yml), [scripts/lembrete.cjs](scripts/lembrete.cjs), [scripts/configurar-push.mjs](scripts/configurar-push.mjs) | Envio do lembrete (`web-push@3.6.7` só no workflow) e geração das chaves |
 | [calculadora.html](calculadora.html) | Estimativa de duração por páginas e etapas |
 | [personalizar.html](personalizar.html) / [personalizar.js](personalizar.js) | Prompt de IA e instruções de personalização com cópia local |
 | [dados.js](dados.js) | Carregamento/normalização dos dados e funções compartilhadas |
@@ -61,11 +64,11 @@ Os IDs devem ser inteiros, únicos e consecutivos de 1 até N. Cada livro usa t�
 
 ## 4. Interface e PWA
 
-- Cabeçalho comum em todas as sete páginas. `menu.js` usa os IDs `menu-toggle`, `main-menu`, `theme-toggle` e `install-app` (os dois últimos são usados por seus próprios scripts).
+- Cabeçalho comum em todas as oito páginas. `menu.js` usa os IDs `menu-toggle`, `main-menu`, `theme-toggle` e `install-app` (os dois últimos são usados por seus próprios scripts).
 - Menores que 1240px: menu de toque com navegação fixa durante rolagem, expandido sob o cabeçalho. A partir de 1240px: navegação horizontal. Sem JavaScript, links permanecem visíveis.
 - Menores que 768px: filtros avançados inicialmente fechados, hero compacto sem pilha de capas decorativa; foco na leitura. Cartões do catálogo reorganizados para textos em largura total nas telas pequenas.
 - Preserve `aria-expanded`, `aria-controls`, `aria-current`, foco visível, teclado e contraste. Evite scroll horizontal da página. Permita zoom.
-- O service worker usa cache versionado (`v13` na versão 2.1.0) e caminhos relativos ao escopo. A lista `SHELL` precisa incluir novos arquivos essenciais. Ao alterar recursos da aplicação, incremente a versão e confirme a instalação/atualização offline. Capas opcionais não podem impedir a instalação.
+- O service worker usa cache versionado (`v15` na versão 2.2.0) e caminhos relativos ao escopo. A lista `SHELL` precisa incluir novos arquivos essenciais. Ao alterar recursos da aplicação, incremente a versão e confirme a instalação/atualização offline. Capas opcionais não podem impedir a instalação.
 - Dados online são priorizados quando disponíveis, com fallback do cache offline. Não adicionar dependências remotas obrigatórias. Testar a atualização de PWA já instalado e os links em um subdiretório.
 
 ## 5. Desenvolvimento, teste e publicação
@@ -103,5 +106,11 @@ Validação automática: GitHub Actions, workflow **Validar biblioteca**, em pus
 - A lógica de navegação foi exercitada com eventos simulados (abrir, Escape, toque externo, link, breakpoint, filtros e cache). A inspeção visual em aparelhos físicos/iOS e os testes de viewport do checklist continuam recomendados para a próxima revisão.
 - As imagens do README são de uma versão anterior, conforme indicação existente; atualizar com capturas mobile e desktop reais em uma próxima revisão visual.
 - Não há migração, infraestrutura adicional nem custo de hospedagem introduzido pela versão 2.1.0.
+
+### Versão 2.2.0 — hábito de leitura
+
+- Lembrete padrão às 20h (America/Sao_Paulo), verificado de hora em hora; secrets `VAPID_PRIVATE_KEY` (já criado) e `PUSH_SUBSCRIPTION`.
+- Pendente: salvar o token no aparelho, ativar o lembrete, criar `PUSH_SUBSCRIPTION` e rodar o workflow **Lembrete de leitura**.
+- Gravação pela API e push real ainda não testados de ponta a ponta.
 
 Para dar continuidade, leia este arquivo e o README, consulte o estado atual de `main`, preserve os registros pessoais e aplique mudanças pequenas e verificáveis. Não recrie o projeto do zero.

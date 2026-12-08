@@ -22,4 +22,14 @@ await test('dashboard.html','jornada.js',d=>{assert.equal(d['dashboard-metrics']
 await test('diario.html','jornada.js',d=>{assert.equal(d['journal-entries'].children.length,records.length);d['journal-filter'].value=String(books[0].id);d['journal-filter'].events.change();assert.equal(d['journal-entries'].children.length,1)});
 await test('mapa.html','jornada.js',d=>assert.equal(d['knowledge-map'].children.length,steps.length));
 await test('linha-do-tempo.html','jornada.js',d=>{assert.equal(d.timeline.children.length,books.length);d['timeline-stage'].value='0';d['timeline-stage'].events.change();assert.equal(d.timeline.children.length,steps[0].last-steps[0].first+1)});
+{
+ const c=vm.createContext({document:{getElementById:()=>null},Intl,Date,Math});vm.runInContext(fs.readFileSync('habito.js','utf8'),c);
+ const s=vm.runInContext("habitStats({'2026-11-29':true,'2026-11-30':true,'2026-12-01':false,'2026-12-03':true},'2026-12-04')",c);
+ assert.deepEqual([s.current,s.best,s.read,s.total,s.months.length],[1,2,3,5,2]);assert.equal(s.months[0].blank,1);
+ const {decide}=require('./lembrete.cjs'),cfg={ativo:true,hora:20,fuso:'America/Sao_Paulo'},at=t=>new Date(t);
+ assert.deepEqual(decide(cfg,{dias:{}},at('2026-12-08T23:10:00Z')),{data:'2026-12-08',enviar:true});
+ assert.equal(decide(cfg,{dias:{}},at('2026-12-08T22:10:00Z')).enviar,false);
+ assert.equal(decide(cfg,{dias:{'2026-12-08':false}},at('2026-12-08T23:10:00Z')).enviar,false);
+ console.log('OK: hábito e lembrete');
+}
 })().catch(e=>{console.error(e);process.exitCode=1});
