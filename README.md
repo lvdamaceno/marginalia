@@ -4,6 +4,18 @@ Uma biblioteca estática e responsiva para acompanhar uma jornada de leitura pel
 
 **[Acessar a biblioteca](https://lvdamaceno.github.io/biblioteca-jornada-intelectual/)**
 
+## Atalhos para editar no GitHub
+
+| Arquivo | O que alterar | Edição direta |
+| --- | --- | --- |
+| [`progresso.json`](progresso.json) | Status dos livros: Lido, Pendente e Reler | [Editar progresso](https://github.com/lvdamaceno/biblioteca-jornada-intelectual/edit/main/progresso.json) |
+| [`livros.js`](livros.js) | Lista de livros, autores, resumos, capas e links | [Editar livros](https://github.com/lvdamaceno/biblioteca-jornada-intelectual/edit/main/livros.js) |
+| [`app.js`](app.js) | Organização e nomes das etapas de leitura | [Editar etapas](https://github.com/lvdamaceno/biblioteca-jornada-intelectual/edit/main/app.js) |
+| [`estilo.css`](estilo.css) | Cores, tags e aparência do site | [Editar estilos](https://github.com/lvdamaceno/biblioteca-jornada-intelectual/edit/main/estilo.css) |
+| [`index.html`](index.html) | Título, textos e estrutura da página | [Editar página](https://github.com/lvdamaceno/biblioteca-jornada-intelectual/edit/main/index.html) |
+
+Em um fork, abra o arquivo pela primeira coluna e clique no lápis para editar sua própria versão. Os links de edição direta apontam para o repositório original.
+
 ## Prévia
 
 ![Página inicial da biblioteca](docs/imagens/biblioteca-home.webp)
@@ -30,7 +42,7 @@ Os arquivos principais estão na raiz do repositório.
 | `estilo.css` | Personalização visual e responsividade |
 | `app.js` | Etapas, busca, filtros e renderização |
 | `livros.js` | Lista de livros, autores, resumos, capas e links |
-| `progresso.json` | Números dos livros que você já leu |
+| `progresso.json` | Números dos livros concluídos e a reler |
 | `capas/` | Imagens locais das capas |
 | `manifest.webmanifest` | Identidade e configurações de instalação PWA |
 | `pwa.js` | Registro do service worker e botão de instalação |
@@ -51,37 +63,50 @@ A instalação depende do suporte do navegador e de HTTPS (ou localhost em desen
 
 ## Calculadora de tempo de leitura
 
-No fim da página, informe quantas páginas você lê por dia, a média de páginas por livro e quantos dias por semana costuma ler. A calculadora estima a duração total e de cada etapa. Selecione todos os livros ou somente os ainda não lidos, de acordo com `progresso.json`. Os resultados são aproximados e não dependem de uma edição específica.
+No fim da página, informe quantas páginas você lê por dia, a média de páginas por livro e quantos dias por semana costuma ler. A calculadora estima a duração total e de cada etapa. Selecione todos os livros ou somente os pendentes e a reler, de acordo com `progresso.json`. Os resultados são aproximados e não dependem de uma edição específica.
 
-## Como marcar os livros como lidos
+## Como controlar o status dos livros
 
-Não há botões para marcar leituras na página. O progresso é definido somente pelo arquivo `progresso.json`, que começa vazio:
+Cada livro tem uma tag com um dos três status:
+
+| Status | Como configurar | Cor |
+| --- | --- | --- |
+| **Lido** | ID na lista `lidos` | Verde sálvia |
+| **Reler** | ID na lista `reler` | Dourado suave |
+| **Pendente** | ID ausente das duas listas | Cinza quente |
+
+O progresso é definido somente pelo arquivo [`progresso.json`](progresso.json). Não é necessário editar o HTML nem o JavaScript. A configuração inicial desta jornada é:
 
 ```json
 {
-  "lidos": []
+  "lidos": [],
+  "reler": [1, 2, 3, 4]
 }
 ```
 
-Se você já terminou os livros de números 01, 02 e 05, altere para:
+Ao terminar de reler o livro 01 e concluir o livro 05, por exemplo, mova o ID 1 para `lidos` e acrescente o ID 5:
 
 ```json
 {
-  "lidos": [1, 2, 5]
+  "lidos": [1, 5],
+  "reler": [2, 3, 4]
 }
 ```
 
-Os números devem ser inteiros sem zeros à esquerda, separados por vírgula. Use o número do livro exibido no catálogo, correspondente ao campo `id` em `livros.js`.
+- Para marcar como **Lido**, coloque o ID em `lidos` e remova-o de `reler`, se necessário.
+- Para marcar como **Reler**, coloque o ID em `reler` e remova-o de `lidos`, se necessário.
+- Para voltar a **Pendente**, remova o ID das duas listas.
 
-A página marcará os três livros como **Lido** e calculará o total e percentual. Para desmarcar, remova o número. Para reiniciar, volte a `"lidos": []`. Números duplicados são contabilizados uma só vez; IDs inválidos fazem a página informar que o progresso não pôde ser carregado.
+Use o número exibido no catálogo (campo `id` em `livros.js`), sem zeros à esquerda. Separe os números por vírgulas. Cada ID deve estar em apenas uma lista. IDs inválidos ou conflitos entre as listas geram um aviso; duplicatas dentro da mesma lista são contabilizadas uma única vez.
+
+O percentual da jornada considera apenas os livros com status **Lido**. Os livros marcados como **Reler** já foram lidos anteriormente, mas continuam na estimativa de leitura restante, junto com os pendentes.
 
 ### Alterar pelo próprio GitHub
 
-1. Abra `progresso.json` na raiz do seu repositório.
-2. Clique no ícone de lápis (Edit this file).
-3. Atualize a lista de IDs.
-4. Clique em **Commit changes** e salve na branch que publica o site.
-5. Após a atualização do GitHub Pages, recarregue a página.
+1. Abra [`progresso.json`](https://github.com/lvdamaceno/biblioteca-jornada-intelectual/edit/main/progresso.json) para editar diretamente (em um fork, abra o arquivo do seu repositório e clique no lápis).
+2. Atualize as listas de IDs.
+3. Clique em **Commit changes** e salve na branch que publica o site.
+4. Após a atualização do GitHub Pages, recarregue a página.
 
 Nenhum dado é gravado pelo navegador. Todas as alterações ficam no histórico Git. Em um repositório público, o arquivo de progresso também será público.
 
@@ -95,7 +120,8 @@ No seu fork, deixe `progresso.json` assim:
 
 ```json
 {
-  "lidos": []
+  "lidos": [],
+  "reler": []
 }
 ```
 
@@ -125,7 +151,7 @@ Abra `livros.js`. O arquivo define uma lista JavaScript chamada `BOOKS`, com obj
 
 Para substituir um livro, altere os campos do objeto. Para adicionar, duplique um objeto, separe-o por vírgula e escolha um ID novo. Para excluir um livro, remova o objeto e ajuste as vírgulas. Mantenha os IDs positivos, únicos e em ordem crescente na lista.
 
-**Importante:** IDs são a referência do progresso. Se trocar o livro associado a um ID, remova esse ID de `progresso.json` caso estivesse marcado. Se renumerar a coleção, atualize também os IDs de progresso.
+**Importante:** IDs são a referência do progresso. Se trocar o livro associado a um ID, remova esse ID das duas listas de `progresso.json` caso estivesse marcado. Se renumerar a coleção, atualize também os IDs de progresso.
 
 ### 3. Personalizar as etapas de leitura
 
@@ -159,7 +185,7 @@ Altere as variáveis de cor no começo de `estilo.css`. Você também pode troca
 Execute o servidor HTTP local descrito acima e confirme se:
 
 - todos os livros aparecem na etapa certa;
-- os IDs não se repetem e o progresso usa IDs existentes;
+- os IDs não se repetem e o progresso usa IDs existentes e não há conflito entre os status;
 - as capas e links funcionam;
 - busca e filtros mostram sua nova coleção.
 

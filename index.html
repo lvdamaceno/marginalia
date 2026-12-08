@@ -44,7 +44,8 @@
       <strong id="progress-percent" class="progress-percent" hidden>0%</strong>
     </div>
     <progress id="progress-bar" max="65" value="0" aria-label="Livros concluídos" hidden></progress>
-    <p id="progress-hint" class="progress-hint">Atualize o arquivo <code>progresso.json</code> para registrar suas leituras.</p>
+    <p id="progress-status" class="progress-status" hidden></p>
+    <p id="progress-hint" class="progress-hint">Atualize o arquivo <code>progresso.json</code> para registrar suas leituras. Os livros a reler ainda contam como leituras a fazer nesta jornada.</p>
   </section>
   <div class="toolbar">
     <label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><input id="search" type="search" placeholder="Buscar livro ou autor..." aria-label="Buscar livro ou autor"></label>
@@ -62,7 +63,7 @@
       <label for="calc-pages">Páginas por dia de leitura<input id="calc-pages" type="number" min="1" max="10000" step="1" value="20" inputmode="numeric"></label>
       <label for="calc-length">Média de páginas por livro<input id="calc-length" type="number" min="1" max="10000" step="1" value="300" inputmode="numeric"></label>
       <label for="calc-days">Dias de leitura por semana<select id="calc-days"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option selected>7</option></select></label>
-      <label for="calc-scope">Calcular<select id="calc-scope"><option value="remaining" selected>Somente livros não lidos</option><option value="all">Todos os livros</option></select></label>
+      <label for="calc-scope">Calcular<select id="calc-scope"><option value="remaining" selected>Pendentes e a reler</option><option value="all">Todos os livros</option></select></label>
     </div>
     <p class="calc-note">Estimativa baseada na média informada, não na contagem real de páginas de cada edição. Ajuste os valores conforme seu ritmo.</p>
     <p id="calc-status" class="calc-note" role="status"></p>
