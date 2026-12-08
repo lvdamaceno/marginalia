@@ -277,7 +277,7 @@ node scripts/validate.mjs
 node scripts/test.cjs
 ```
 
-A validação verifica catálogo, IDs, etapas, progresso, diário, metas, arquivos locais de capas, sintaxe JS e recursos essenciais do cache. O workflow GitHub Actions executa a validação e os testes de funcionamento a cada push ou pull request. Consulte [CONTRIBUTING.md](CONTRIBUTING.md) e [CHANGELOG.md](CHANGELOG.md).
+A validação verifica catálogo, IDs, etapas, progresso, diário, metas, arquivos locais de capas, sintaxe JS e recursos essenciais do cache. O workflow GitHub Actions executa a validação e os testes de funcionamento a cada push ou pull request. Consulte [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md) e [HANDOFF.md](HANDOFF.md) para a continuidade técnica do projeto.
 
 ## Dúvidas frequentes
 
