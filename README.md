@@ -6,6 +6,8 @@ Uma biblioteca estática, mobile first e personalizável, com 65 livros em 10 et
 
 ## Atalhos para editar no GitHub
 
+Status, diário e metas também podem ser marcados pelo próprio site, sem editar JSON: veja [Marcar pelo site](#marcar-pelo-site-sem-editar-json).
+
 | Arquivo | O que alterar | Edição direta |
 | --- | --- | --- |
 | [`progresso.json`](progresso.json) | Status dos livros | [Editar progresso](https://github.com/lvdamaceno/biblioteca-jornada-intelectual/edit/main/progresso.json) |
@@ -67,11 +69,50 @@ Se estiver num fork, abra o arquivo pela primeira coluna e clique no lápis no s
 - **Imprimir / salvar PDF:** aplique os filtros desejados, clique no botão e selecione **Salvar como PDF** na janela de impressão.
 - **Tema:** o visual claro original é o padrão. O botão de tema permite ativar manualmente o modo escuro; a preferência fica no navegador.
 
+## Marcar pelo site (sem editar JSON)
+
+A configuração é feita uma vez em cada aparelho. Você precisa de um *token* do GitHub, uma chave que autoriza o site a gravar no seu repositório.
+
+### 1. Criar o token
+
+1. Entre na sua conta do GitHub e abra [Fine-grained tokens → Generate new token](https://github.com/settings/personal-access-tokens/new).
+2. Em **Token name**, escreva algo como `biblioteca`.
+3. Em **Expiration**, escolha a validade. Quando vencer, crie outro e repita o passo 2 abaixo.
+4. Em **Repository access**, escolha **Only select repositories** e marque somente o repositório da biblioteca.
+5. Em **Permissions → Repository permissions**, defina **Contents** como **Read and write**. Não marque mais nada.
+6. Clique em **Generate token** e copie o texto. Ele é mostrado uma única vez.
+
+### 2. Salvar no aparelho
+
+1. Abra a página [Hábito](https://lvdamaceno.github.io/biblioteca-jornada-intelectual/habito.html).
+2. No fim da página, em **Acesso ao GitHub**, toque em **Configurar token**.
+3. Cole o token e toque em **Salvar token**. Deve aparecer **Token salvo neste aparelho**.
+
+No iPhone, se você usa o app instalado na tela de início, salve o token dentro do app: ele não compartilha os dados com o Safari.
+
+### 3. Marcar
+
+| O que marcar | Onde | Como |
+| --- | --- | --- |
+| Status do livro | Explorar acervo | No cartão do livro, escolha em **Marcar como**: Pendente, Lendo, Lido ou Reler. Salva na hora. |
+| Datas, páginas, nota e anotações | Diário | Em **Escrever no diário**, escolha o livro, preencha e toque em **Salvar registro**. Para alterar, use **Editar registro**. |
+| Metas e ritmo | Minha jornada | Em **Metas de leitura**, ajuste os números e toque em **Salvar metas**. |
+| Dias lidos e horário do lembrete | Hábito | **✓ Li** / **✕ Não li** e **Salvar horário**. |
+
+- Ao marcar **Lendo** ou **Lido**, a data de início ou conclusão é preenchida no diário, se estiver vazia. Numa releitura, ajuste as datas no formulário para ela contar na meta atual.
+- Cada gravação vira um commit na branch `main`. O aparelho com token vê a mudança na hora; os demais, depois que o GitHub Pages republicar.
+- O catálogo (`livros.js`) e as etapas (`etapas.json`) continuam sendo editados no GitHub.
+
+### Segurança
+
+- O repositório é público: tudo o que você salvar, inclusive anotações e histórico, fica visível.
+- O token fica no `localStorage` do navegador, compartilhado com todos os sites em `<usuário>.github.io`. Não use em aparelho de terceiros.
+- Para retirar o acesso, toque em **Remover deste aparelho** na página Hábito. Se perder o aparelho, [revogue o token no GitHub](https://github.com/settings/personal-access-tokens).
+- Em um fork, crie o token para o seu repositório e abra o site pelo seu endereço do GitHub Pages.
+
 ## Guia rápido: como registrar uma leitura
 
-**Pelo site:** salve o token na página **Hábito** (veja abaixo). Nesse aparelho aparecem o seletor **Marcar como** em cada livro do acervo, o formulário do **Diário** e os campos de metas em **Minha jornada**. Ao marcar Lendo ou Lido, a data de início ou conclusão é preenchida no diário, se estiver vazia (numa releitura, ajuste as datas no formulário).
-
-**Direto no GitHub (sem token):**
+O caminho mais simples é [marcar pelo site](#marcar-pelo-site-sem-editar-json). Sem token, edite os arquivos direto no GitHub:
 
 1. Encontre no acervo o número do livro (por exemplo, 01).
 2. Abra [progresso.json](https://github.com/lvdamaceno/biblioteca-jornada-intelectual/edit/main/progresso.json) e mova o ID para `lendo`.
@@ -83,7 +124,7 @@ Em cada edição no GitHub, clique em **Commit changes**, confirme na branch `ma
 
 ## Hábito diário e lembrete
 
-A página **Hábito** grava cada dia em [`habito.json`](habito.json) pela API do GitHub. Para gravar (aqui e no acervo, diário e metas), o site pede um token *fine-grained* limitado a este repositório, com **Contents: Read and write**. O token fica no `localStorage` do navegador, que é compartilhado com todos os sites em `<usuário>.github.io`; não use em aparelho de terceiros. Como o repositório é público, o histórico também é.
+A página **Hábito** grava cada dia em [`habito.json`](habito.json) pela API do GitHub, usando o [token configurado no aparelho](#marcar-pelo-site-sem-editar-json). Como o repositório é público, o histórico também é.
 
 Para ativar o lembrete (padrão: 20h de Brasília):
 
@@ -299,6 +340,8 @@ A validação verifica catálogo, IDs, etapas, progresso, diário, metas, arquiv
 
 ## Dúvidas frequentes
 
+- **Não aparece o campo para marcar:** o token precisa estar salvo nesse navegador ou app. Depois de salvar, recarregue a página.
+- **Token inválido ou sem acesso:** confira a validade, o repositório selecionado e a permissão **Contents: Read and write**.
 - **Atualizei o JSON, mas o site não mudou:** confirme se o commit foi salvo na branch que publica o site e aguarde a atualização do GitHub Pages. Recarregue a página quando estiver online.
 - **O progresso não aparece:** confira se o JSON está válido, se os IDs existem e se nenhum livro está em mais de um status.
 - **Minha meta não aumentou:** o livro deve estar em `lidos` e ter uma data de `conclusao` no diário dentro do mês ou ano atual.
