@@ -73,3 +73,24 @@
 .calculator-page main{flex:1}
 @media(max-width:660px){.select-wrap{flex:auto}.calculator{padding-block:35px 45px}.top-actions{column-gap:12px;row-gap:5px}}
 @media(max-width:480px){.top-inner{flex-wrap:wrap;padding-block:12px;gap:9px}.top-actions{justify-content:flex-start;gap:12px}.calculator{padding-bottom:36px}}
+
+/* Personalização do catálogo e apoio à jornada. */
+.customize{max-width:1100px}
+.custom-panel{line-height:1.65;overflow-wrap:anywhere}
+.custom-panel h2{font:400 clamp(23px,3vw,30px)/1.25 var(--serif);margin:30px 0 10px;color:var(--green)}
+.custom-panel h2:first-child{margin-top:0}
+.custom-panel p{margin:9px 0 15px}
+.custom-action{border:1px solid #d4a86c;cursor:pointer;justify-content:center;font-size:14px;padding:10px 15px}
+.prompt-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:18px 0 10px}
+.prompt-toolbar label{font-weight:750;color:var(--green)}
+#ai-prompt{display:block;width:100%;max-width:100%;min-height:200px;resize:vertical;border:1px solid var(--line);border-radius:6px;padding:14px;background:var(--paper);color:var(--ink);font:14px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}
+#ai-prompt:focus-visible{outline:2px solid #698573;outline-offset:2px}
+.custom-steps{padding-left:22px;margin:16px 0}
+.custom-steps li{padding-left:3px;margin-bottom:15px}
+.custom-steps li p{margin:5px 0 0}
+.text-link,.custom-steps a{color:var(--green);font-weight:700;text-underline-offset:3px}
+.custom-note{padding:15px 18px;background:#edf3ea;border:1px solid #c5d3c3;border-radius:7px;margin-top:20px;color:var(--green)}
+.custom-note p{margin:5px 0 0}
+.sponsor-link{display:inline-flex;align-items:center;gap:7px;margin-top:8px;color:var(--green);background:#fffefa;border:1px solid #9cad9d;border-radius:5px;padding:8px 12px;font-size:13px;font-weight:700;text-decoration:none;max-width:100%}
+.sponsor-link:hover{background:#edf3ea;border-color:#698573}
+.sponsor-link svg{color:#a26838;flex:none}

@@ -14,6 +14,7 @@ Uma biblioteca estática e responsiva para acompanhar uma jornada de leitura pel
 | [`estilo.css`](estilo.css) | Cores, tags e aparência do site | [Editar estilos](https://github.com/lvdamaceno/biblioteca-jornada-intelectual/edit/main/estilo.css) |
 | [`index.html`](index.html) | Título, textos e estrutura da página inicial | [Editar página](https://github.com/lvdamaceno/biblioteca-jornada-intelectual/edit/main/index.html) |
 | [`calculadora.html`](calculadora.html) | Estrutura da calculadora | [Editar calculadora](https://github.com/lvdamaceno/biblioteca-jornada-intelectual/edit/main/calculadora.html) |
+| [`personalizar.html`](personalizar.html) | Guia e prompt para criar outra lista | [Editar guia](https://github.com/lvdamaceno/biblioteca-jornada-intelectual/edit/main/personalizar.html) |
 
 Em um fork, abra o arquivo pela primeira coluna e clique no lápis para editar sua própria versão. Os links de edição direta apontam para o repositório original.
 
@@ -41,6 +42,8 @@ Os arquivos principais estão na raiz do repositório.
 | --- | --- |
 | `index.html` | Página inicial e catálogo |
 | `calculadora.html` | Página de cálculo do tempo de leitura |
+| `personalizar.html` | Guia para gerar uma lista com IA e publicar um fork |
+| `personalizar.js` | Botão para copiar o prompt de personalização |
 | `estilo.css` | Personalização visual e responsividade |
 | `app.js` | Etapas, busca, filtros e renderização |
 | `livros.js` | Lista de livros, autores, resumos, capas e links |
@@ -114,7 +117,7 @@ Nenhum dado é gravado pelo navegador. Todas as alterações ficam no histórico
 
 ## Como personalizar a biblioteca em um fork
 
-Faça um fork do repositório no GitHub para criar a sua própria coleção. Você pode modificar os arquivos diretamente no GitHub ou clonar seu fork para editar localmente.
+Acesse [Personalizar lista](https://lvdamaceno.github.io/biblioteca-jornada-intelectual/personalizar.html) no menu do site para copiar um prompt de IA e seguir o guia de edição. Faça um fork do repositório no GitHub para criar a sua própria coleção. Você pode modificar os arquivos diretamente no GitHub ou clonar seu fork para editar localmente.
 
 ### 1. Limpar o progresso original
 
@@ -201,6 +204,10 @@ Execute o servidor HTTP local descrito acima e confirme se:
 6. Quando a publicação terminar, abra o endereço mostrado na tela de Pages.
 
 Consulte a [documentação oficial do GitHub Pages](https://docs.github.com/pt/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) e [como criar um fork](https://docs.github.com/pt/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo).
+
+## Apoie a jornada
+
+Se a biblioteca lhe foi útil, você pode [me presentear com um livro pelo GitHub Sponsors](https://github.com/sponsors/lvdamaceno).
 
 ## Conteúdo e direitos
 
