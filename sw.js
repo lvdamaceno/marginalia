@@ -5,7 +5,7 @@ importScripts('./livros.js');
 
 const SCOPE = self.registration.scope;
 const PREFIX = 'biblioteca:' + SCOPE + ':';
-const CACHE = PREFIX + 'v2';
+const CACHE = PREFIX + 'v3';
 const SHELL = [
   './', 'index.html', 'estilo.css', 'app.js', 'livros.js', 'progresso.json',
   'manifest.webmanifest', 'pwa.js', 'icons/icon-192.png', 'icons/icon-512.png',

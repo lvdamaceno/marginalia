@@ -49,6 +49,10 @@ Depois do primeiro acesso online e da conclusão do cache, o catálogo, as capas
 
 A instalação depende do suporte do navegador e de HTTPS (ou localhost em desenvolvimento). Consulte a [documentação da MDN sobre PWAs instaláveis](https://developer.mozilla.org/pt-BR/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable).
 
+## Calculadora de tempo de leitura
+
+No fim da página, informe quantas páginas você lê por dia, a média de páginas por livro e quantos dias por semana costuma ler. A calculadora estima a duração total e de cada etapa. Selecione todos os livros ou somente os ainda não lidos, de acordo com `progresso.json`. Os resultados são aproximados e não dependem de uma edição específica.
+
 ## Como marcar os livros como lidos
 
 Não há botões para marcar leituras na página. O progresso é definido somente pelo arquivo `progresso.json`, que começa vazio:

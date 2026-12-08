@@ -17,6 +17,7 @@ const pad=n=>String(n).padStart(2,'0');
 const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const getStage=b=>stages.findIndex(s=>b.id>=s.first&&b.id<=s.last);
 let readIds=new Set();
+let progressAvailable=false;
 function parseProgress(data,books){
   if(!data||!Array.isArray(data.lidos))throw new Error('O campo lidos deve ser uma lista.');
   const validIds=new Set(books.map(b=>b.id));
@@ -28,6 +29,7 @@ async function loadProgress(){
     const response=await fetch('progresso.json',{cache:'no-store'});
     if(!response.ok)throw new Error('HTTP '+response.status);
     readIds=parseProgress(await response.json(),BOOKS);
+    progressAvailable=true;
     const total=BOOKS.length, count=readIds.size;
     $('progress-count').textContent=count+' de '+total+' livros lidos';
     $('progress-percent').textContent=(total?Math.round(count/total*100):0)+'%';
@@ -60,4 +62,56 @@ $('book-range').textContent=bookIds.length?pad(Math.min(...bookIds))+'–'+pad(M
 const featuredBooks=[...new Set([BOOKS[1]||BOOKS[0],BOOKS[Math.floor((BOOKS.length-1)*.4)],BOOKS[Math.floor((BOOKS.length-1)*.74)]].filter(Boolean))];
 featuredBooks.forEach(b=>{const f=el('div','feature');const c=cover(b);c.style.width='100%';c.style.height='100%';const img=c.querySelector('img');if(img)img.loading='eager';f.append(c);$('featured').append(f)});
 $('backtop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));window.addEventListener('scroll',()=>{$('backtop').hidden=window.scrollY<700},{passive:true});render();
-loadProgress();
+
+/* Calculadora: dados do catálogo, progresso e ritmo definido pelo leitor. */
+const calcFormat=new Intl.NumberFormat('pt-BR');
+function estimateReading(count,pagesPerBook,pagesPerDay,daysPerWeek){
+  const pages=count*pagesPerBook;
+  const readingDays=Math.ceil(pages/pagesPerDay);
+  return {pages,readingDays,calendarDays:Math.ceil(readingDays*7/daysPerWeek)};
+}
+function formatReadingDuration(days){
+  if(days===0)return 'Concluído';
+  if(days<31)return days+' '+(days===1?'dia':'dias');
+  const months=Math.round(days/30.4375);
+  const years=Math.floor(months/12), rest=months%12;
+  return [years?years+' '+(years===1?'ano':'anos'):'',rest?rest+' '+(rest===1?'mês':'meses'):''].filter(Boolean).join(' e ');
+}
+function renderReadingCalculator(){
+  const pace=Number($('calc-pages').value), length=Number($('calc-length').value), days=Number($('calc-days').value);
+  const remaining=$('calc-scope').value==='remaining';
+  const valid=[pace,length].every(n=>Number.isInteger(n)&&n>=1&&n<=10000)&&Number.isInteger(days)&&days>=1&&days<=7;
+  const books=remaining?BOOKS.filter(b=>!readIds.has(b.id)):BOOKS;
+  $('calc-total-label').textContent=remaining?'TEMPO ESTIMADO PARA CONCLUIR':'TEMPO ESTIMADO PARA LER TUDO';
+  $('calc-status').textContent=!valid?'Informe números inteiros entre 1 e 10.000 para as páginas.':remaining&&!progressAvailable?'O progresso ainda não está disponível; todos os livros foram considerados.':'';
+  $('calc-stages').replaceChildren();
+  if(!valid){
+    $('calc-total').textContent='—';$('calc-book-count').textContent='—';$('calc-detail').textContent='';$('calc-page-count').textContent='';
+    return;
+  }
+  const total=estimateReading(books.length,length,pace,days);
+  $('calc-total').textContent=formatReadingDuration(total.calendarDays);
+  $('calc-detail').textContent=books.length?calcFormat.format(total.calendarDays)+' dias corridos · '+calcFormat.format(total.readingDays)+' dias de leitura':'Nenhum livro a ler neste cálculo.';
+  $('calc-book-count').textContent=calcFormat.format(books.length);
+  $('calc-page-count').textContent=calcFormat.format(total.pages)+' páginas estimadas';
+  stages.forEach((stage,i)=>{
+    const count=books.filter(b=>getStage(b)===i).length;
+    const duration=estimateReading(count,length,pace,days).calendarDays;
+    const tr=el('tr');
+    const th=el('th',null,pad(i+1)+' · '+stage.name);th.scope='row';
+    const durationCell=el('td',duration===0?'calc-complete':null,count===0?(remaining?'Concluída':'Sem livros'):formatReadingDuration(duration));
+    if(duration>=31)durationCell.title=calcFormat.format(duration)+' dias corridos';
+    tr.append(th,el('td',null,calcFormat.format(count)),durationCell);
+    $('calc-stages').append(tr);
+  });
+}
+if($('calc-pages')){
+  ['calc-pages','calc-length','calc-days','calc-scope'].forEach(id=>{
+    $(id).addEventListener('input',renderReadingCalculator);
+    $(id).addEventListener('change',renderReadingCalculator);
+  });
+  renderReadingCalculator();
+  loadProgress().then(renderReadingCalculator);
+}else{
+  loadProgress();
+}

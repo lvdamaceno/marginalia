@@ -55,6 +55,26 @@
   <div id="shelves"></div>
   <noscript><p>Ative o JavaScript para visualizar a biblioteca.</p></noscript>
 </section>
+<section id="calculadora" class="shell calculator" aria-labelledby="calc-title">
+  <div class="calc-heading"><p class="kicker">PLANEJE SUA LEITURA</p><h2 id="calc-title">Calculadora de tempo de leitura.</h2><p class="muted">Descubra quanto tempo falta para concluir a jornada, no seu ritmo.</p></div>
+  <div class="calc-panel">
+    <div class="calc-inputs">
+      <label for="calc-pages">Páginas por dia de leitura<input id="calc-pages" type="number" min="1" max="10000" step="1" value="20" inputmode="numeric"></label>
+      <label for="calc-length">Média de páginas por livro<input id="calc-length" type="number" min="1" max="10000" step="1" value="300" inputmode="numeric"></label>
+      <label for="calc-days">Dias de leitura por semana<select id="calc-days"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option selected>7</option></select></label>
+      <label for="calc-scope">Calcular<select id="calc-scope"><option value="remaining" selected>Somente livros não lidos</option><option value="all">Todos os livros</option></select></label>
+    </div>
+    <p class="calc-note">Estimativa baseada na média informada, não na contagem real de páginas de cada edição. Ajuste os valores conforme seu ritmo.</p>
+    <p id="calc-status" class="calc-note" role="status"></p>
+    <div class="calc-result" aria-live="polite" aria-atomic="true">
+      <div><span id="calc-total-label">TEMPO ESTIMADO PARA CONCLUIR</span><strong id="calc-total">—</strong><small id="calc-detail"></small></div>
+      <div><span>LIVROS CONSIDERADOS</span><strong id="calc-book-count">—</strong><small id="calc-page-count"></small></div>
+    </div>
+    <h3>Tempo por etapa</h3>
+    <div class="calc-table-wrap"><table class="calc-table"><thead><tr><th scope="col">Etapa</th><th scope="col">Livros</th><th scope="col">Tempo aproximado</th></tr></thead><tbody id="calc-stages"></tbody></table></div>
+    <p class="calc-note">O tempo considera os dias de descanso e é aproximado. As etapas são calculadas separadamente; arredondamentos podem fazer a soma diferir do total.</p>
+  </div>
+</section>
 </main>
 <footer class="footer"><div class="shell footer-inner"><div><strong>Biblioteca.</strong><p>Uma coleção para ler, refletir e construir suas próprias ideias.</p></div><div><p>Capas ilustrativas de edições em português. As buscas da Amazon não indicam uma edição específica.</p><a href="#inicio">Voltar ao início</a></div></div></footer>
 <button class="backtop" id="backtop" aria-label="Voltar ao início" hidden>↑</button>
