@@ -94,6 +94,7 @@ No iPhone, se você usa o app instalado na tela de início, salve o token dentro
 
 | O que marcar | Onde | Como |
 | --- | --- | --- |
+| Início da leitura | Explorar acervo | No cartão, ajuste **Dia em que comecei** (vem com hoje) e toque em **Comecei a ler**. O livro passa a **Lendo** e a data vai para o diário. Numa releitura, a conclusão antiga é limpa. |
 | Status do livro | Explorar acervo | No cartão do livro, escolha em **Marcar como**: Pendente, Lendo, Lido ou Reler. Salva na hora. |
 | Datas, páginas, nota e anotações | Diário | Em **Escrever no diário**, escolha o livro, preencha e toque em **Salvar registro**. Para alterar, use **Editar registro**. |
 | Metas e ritmo | Minha jornada | Em **Metas de leitura**, ajuste os números e toque em **Salvar metas**. |

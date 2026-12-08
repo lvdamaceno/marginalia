@@ -42,14 +42,27 @@ function cover(b){
 function statusEditor(b,card,badge){
   const box=el('div','status-editor'),label=el('label',null,'Marcar como'),select=el('select','journey-select'),note=el('p','calc-note');
   Object.entries(statusLabels).forEach(([value,text])=>{const o=el('option',null,text);o.value=value;select.append(o)});
-  select.value=getBookStatus(b.id).key;note.setAttribute('role','status');
-  select.addEventListener('change',async()=>{
-    select.disabled=true;note.textContent='Salvando…';
-    try{const extra=await setBookStatus(b.id,select.value);note.textContent='Salvo.'+extra;}
+  note.setAttribute('role','status');
+  const dateLabel=el('label',null,'Dia em que comecei'),date=el('input','journey-select'),start=el('button','guide-action');
+  date.type='date';start.type='button';
+  const sync=()=>{
+    const status=getBookStatus(b.id),reading=status.key==='lendo';
+    select.value=status.key;badge.className='status-badge status-'+status.key;badge.textContent=status.label;card.classList.toggle('is-read',status.key==='lido');
+    date.max=todayISO();date.value=(reading&&getDiary(b.id)?.inicio)||todayISO();start.textContent=reading?'Atualizar início':'Comecei a ler';
+  };
+  const run=async action=>{
+    select.disabled=start.disabled=true;note.textContent='Salvando…';
+    try{const extra=await action();note.textContent='Salvo.'+extra;}
     catch(error){note.textContent='Não foi possível salvar. '+error.message;}
-    const status=getBookStatus(b.id);select.value=status.key;badge.className='status-badge status-'+status.key;badge.textContent=status.label;card.classList.toggle('is-read',status.key==='lido');updateProgress();select.disabled=false;
+    sync();updateProgress();select.disabled=start.disabled=false;
+  };
+  select.addEventListener('change',()=>run(()=>setBookStatus(b.id,select.value)));
+  start.addEventListener('click',()=>{
+    const day=date.value;
+    if(!day||day>todayISO()){note.textContent='Escolha uma data até hoje.';return;}
+    return run(()=>startReading(b.id,day));
   });
-  label.append(select);box.append(label,note);return box;
+  sync();label.append(select);dateLabel.append(date);box.append(dateLabel,start,label,note);return box;
 }
 function makeBook(b){const card=el('article','book');card.id='livro-'+pad(b.id);card.append(cover(b));const body=el('div','book-copy');const meta=el('div','book-meta');meta.append(el('div','book-num','LIVRO '+pad(b.id)));let badge;if(progressAvailable){const status=getBookStatus(b.id);if(status.key==='lido')card.classList.add('is-read');badge=el('span','status-badge status-'+status.key,status.label);meta.append(badge);}body.append(meta,el('h4',null,b.title),el('p','author',b.author));const info=el('p','book-info',[b.year?formatYear(b.year):'',bookPages(b)?'≈ '+bookPages(b)+' págs.':'',b.genre||'',difficultyLabel(b.difficulty)].filter(Boolean).join(' · '));body.append(info);const tags=el('div','topic-tags');(b.topics||[]).forEach(t=>tags.append(el('span','topic-tag',t)));body.append(tags,el('p','summary',b.summary));const diary=getDiary(b.id);if(diary?.avaliacao)body.append(el('p','book-rating','★ '+diary.avaliacao+'/5'));const actions=el('div','book-actions');const amazon=el('a','amazon','Ver na Amazon');amazon.href=b.amazon;amazon.target='_blank';amazon.rel='noopener noreferrer';amazon.setAttribute('aria-label','Buscar '+b.title+' na Amazon Brasil');actions.append(amazon);if(b.coverSource){const source=el('a','source','Fonte da capa');source.href=b.sourcePage||b.coverSource;source.target='_blank';source.rel='noopener noreferrer';actions.append(source);}actions.append(miniButton('Estudar com IA',btn=>copyText(studyPrompt(b),btn)),miniButton('Compartilhar',btn=>shareBook(b,btn)));if(badge&&canEdit())body.append(statusEditor(b,card,badge));body.append(actions,bookDetails(b));card.append(body);return card}
 function render(){const q=normalize($('search').value);const filter=$('stage').value;const status=$('filter-status').value, difficulty=$('filter-difficulty').value, genre=$('filter-genre').value, topic=$('filter-topic').value, rating=$('filter-rating').value;const found=BOOKS.filter(b=> (status==='all'||progressAvailable&&getBookStatus(b.id).key===status)&&(difficulty==='all'||String(b.difficulty)===difficulty)&&(genre==='all'||b.genre===genre)&&(topic==='all'||(b.topics||[]).includes(topic))&&(rating==='all'||String(getDiary(b.id)?.avaliacao||0)===rating)&&(filter==='all'||String(getStage(b))===filter)&&(!q||normalize([b.title,b.author,b.genre,...(b.topics||[])].join(' ')).includes(q)||String(b.id)===q||pad(b.id)===q));$('result-count').textContent=found.length+' '+(found.length===1?'livro':'livros');$('clear').hidden=filter==='all'&&!q&&[status,difficulty,genre,topic,rating].every(x=>x==='all');$('shelves').replaceChildren();stages.forEach((stage,i)=>{const list=found.filter(b=>getStage(b)===i);if(!list.length)return;const section=el('section','shelf');section.id='etapa-'+pad(i+1);const head=el('div','shelf-top');head.append(el('div','stage-num',pad(i+1)));const titles=el('div');titles.append(el('h3',null,stage.name),el('p',null,stage.desc));head.append(titles,el('span','count',list.length+' '+(list.length===1?'livro':'livros')));const grid=el('div','books');list.forEach(b=>grid.append(makeBook(b)));section.append(head,grid);$('shelves').append(section)});if(!found.length)$('shelves').append(el('p','empty','Nenhum livro encontrado. Tente outro título, autor ou número.'));document.querySelectorAll('.steps a').forEach((a,i)=>{if(filter===String(i))a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});}

@@ -54,10 +54,23 @@ function applyStatusDate(data,id,status,today){
   if(!record){record=emptyRecord(id);data.registros.push(record);}
   record[field]=today;return true;
 }
-async function setBookStatus(id,status){
+// Início escolhido pelo leitor: substitui o anterior; uma conclusão mais antiga é de outra leitura.
+async function startReading(id,date){
+  await setBookStatus(id,'lendo',false);
+  try{
+    const diary=await GitHub.save('diario.json',data=>{
+      let record=data.registros.find(r=>r.id===id);
+      if(record&&record.inicio===date&&!(record.conclusao&&record.conclusao<date))return false;
+      if(!record){record=emptyRecord(id);data.registros.push(record);}
+      record.inicio=date;if(record.conclusao&&record.conclusao<date)record.conclusao='';
+    },'Diário: início do livro '+id);
+    diaryRecords=diary.registros;diaryAvailable=true;return '';
+  }catch(error){return ' A data não foi registrada no diário. '+error.message;}
+}
+async function setBookStatus(id,status,withDate=true){
   const progress=await GitHub.save('progresso.json',data=>applyStatus(data,id,status),'Progresso: livro '+id+' — '+statusLabels[status]);
   [readIds,rereadIds,readingIds]=parseProgress(progress);
-  if(status!=='lido'&&status!=='lendo')return '';
+  if(!withDate||status!=='lido'&&status!=='lendo')return '';
   try{
     let changed=false;
     const diary=await GitHub.save('diario.json',data=>changed=applyStatusDate(data,id,status,todayISO()),'Diário: data do livro '+id);

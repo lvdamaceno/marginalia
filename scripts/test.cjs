@@ -37,6 +37,8 @@ const plain=x=>JSON.parse(JSON.stringify(x));
   const started=r.files['diario.json'].registros.find(x=>x.id===id);assert(started.inicio&&!started.conclusao);
   await vm.runInContext(`setBookStatus(${id},'lido')`,c);const p=r.files['progresso.json'];assert(p.lidos.includes(id)&&!p.lendo.includes(id));
   assert(r.files['diario.json'].registros.find(x=>x.id===id).conclusao);
+  await vm.runInContext(`startReading(${id},'2999-01-02')`,c);const again=r.files['diario.json'].registros.find(x=>x.id===id);
+  assert(r.files['progresso.json'].lendo.includes(id));assert.deepEqual([again.inicio,again.conclusao],['2999-01-02','']);
   await vm.runInContext(`setBookStatus(${id},'pendente')`,c);assert(![...r.files['progresso.json'].lidos,...r.files['progresso.json'].lendo,...r.files['progresso.json'].reler].includes(id));
  },r);
 }

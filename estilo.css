@@ -323,7 +323,7 @@
 .edit-form[hidden]{display:none}.edit-form label,.status-editor label{display:block;margin-top:12px;font-size:13px;font-weight:700}
 .edit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0 12px}
 .edit-form .edit-text{height:auto;max-width:none;padding:10px 12px;line-height:1.5;resize:vertical}
-.status-editor{grid-column:1/-1;width:100%}#journal-editor{margin-bottom:18px}.status-editor .calc-note{margin:4px 0}.status-editor .calc-note:empty{display:none}
+.status-editor{grid-column:1/-1;width:100%}#journal-editor{margin-bottom:18px}.status-editor .guide-action{margin-top:8px}.status-editor .calc-note{margin:4px 0}.status-editor .calc-note:empty{display:none}
 @media print{#journal-editor,.edit-form,.status-editor{display:none!important}}
 .guide-action:disabled{opacity:.5}button.guide-action{cursor:pointer;font-family:inherit}
 .heat-month{font-size:10px;color:var(--muted);white-space:nowrap}

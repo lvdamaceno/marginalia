@@ -1,5 +1,8 @@
 # Histórico de versões
 
+## 2.4.0 — 2026-12-08
+- Botão **Comecei a ler** em cada livro: registra o dia de início e marca como Lendo.
+
 ## 2.3.0 — 2026-12-08
 - Status dos livros, diário e metas editáveis pelo próprio site, usando o mesmo token da página Hábito.
 - Marcar um livro como Lendo ou Lido preenche a data de início ou conclusão no diário, se estiver vazia.
