@@ -5,10 +5,10 @@ importScripts('./livros.js');
 
 const SCOPE = self.registration.scope;
 const PREFIX = 'biblioteca:' + SCOPE + ':';
-const CACHE = PREFIX + 'v7';
+const CACHE = PREFIX + 'v8';
 const SHELL = [
   './', 'index.html', 'calculadora.html', 'personalizar.html', 'personalizar.js', 'estilo.css', 'app.js', 'livros.js', 'progresso.json',
-  'manifest.webmanifest', 'pwa.js', 'icons/icon-192.png', 'icons/icon-512.png',
+  'manifest.webmanifest', 'pwa.js', 'favicon.ico', 'favicon-32.png', 'icons/damacenotech-icone-roxo.webp', 'icons/icon-192.png', 'icons/icon-512.png',
   'icons/maskable-512.png', 'icons/apple-touch-icon.png'
 ];
 

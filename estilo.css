@@ -99,3 +99,7 @@
 .footer-credit{display:flex;justify-content:center;text-align:center;margin-top:22px;padding-top:16px;border-top:1px solid #d0d4c8;font-size:12px;color:#53675b}
 .footer-credit a{font-size:inherit;font-weight:750;color:var(--green);text-decoration:none;text-underline-offset:3px}
 .footer-credit a:hover{text-decoration:underline}
+
+.footer-credit span{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px}
+.footer-credit a{display:inline-flex;align-items:center;gap:7px}
+.footer-credit-logo{width:28px;height:28px;object-fit:contain;border-radius:5px;flex:none}
