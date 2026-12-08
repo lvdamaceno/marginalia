@@ -1,6 +1,6 @@
 # Handoff — Marginália
 
-> Documento de continuidade técnica para manutenção por desenvolvedores ou assistentes de IA. Última revisão: 8 de dezembro de 2026. Versão funcional: 3.0.1.
+> Documento de continuidade técnica para manutenção por desenvolvedores ou assistentes de IA. Última revisão: 8 de dezembro de 2026. Versão funcional: 3.0.2.
 
 ## 1. Projeto e objetivo
 
@@ -69,7 +69,7 @@ Os IDs devem ser inteiros, únicos e consecutivos de 1 até N. Cada livro usa t�
 - Menores que 1240px: menu de toque com navegação fixa durante rolagem, expandido sob o cabeçalho. A partir de 1240px: navegação horizontal. Sem JavaScript, links permanecem visíveis.
 - Menores que 768px: filtros avançados inicialmente fechados, hero compacto sem pilha de capas decorativa; foco na leitura. Cartões do catálogo reorganizados para textos em largura total nas telas pequenas.
 - Preserve `aria-expanded`, `aria-controls`, `aria-current`, foco visível, teclado e contraste. Evite scroll horizontal da página. Permita zoom.
-- O service worker usa cache versionado (`v20` na versão 3.0.1) e caminhos relativos ao escopo. A lista `SHELL` precisa incluir novos arquivos essenciais. Ao alterar recursos da aplicação, incremente a versão e confirme a instalação/atualização offline. Capas opcionais não podem impedir a instalação.
+- O service worker usa cache versionado (`v21` na versão 3.0.2) e caminhos relativos ao escopo. A lista `SHELL` precisa incluir novos arquivos essenciais. Ao alterar recursos da aplicação, incremente a versão e confirme a instalação/atualização offline. Capas opcionais não podem impedir a instalação.
 - Dados online são priorizados quando disponíveis, com fallback do cache offline. Não adicionar dependências remotas obrigatórias. Testar a atualização de PWA já instalado e os links em um subdiretório.
 
 ## 5. Desenvolvimento, teste e publicação

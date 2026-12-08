@@ -1,5 +1,8 @@
 # Histórico de versões
 
+## 3.0.2 — 2026-12-08
+- Correção: campos de data não ultrapassam mais o quadro no iPhone.
+
 ## 3.0.1 — 2026-12-08
 - Novo ícone: marcador de página com a inicial M.
 
