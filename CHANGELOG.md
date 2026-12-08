@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 3.0.0 — 2026-12-08
+- O projeto passa a se chamar **Marginália**, com logotipo, ícones e imagens novos.
+- Novo endereço: https://lvdamaceno.github.io/marginalia/ (é preciso reinstalar o app e reativar o lembrete).
+
 ## 2.4.0 — 2026-12-08
 - Botão **Comecei a ler** em cada livro: registra o dia de início e marca como Lendo.
 

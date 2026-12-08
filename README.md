@@ -1,8 +1,10 @@
-# Biblioteca — Jornada Intelectual
+# Marginália
 
-Uma biblioteca estática, mobile first e personalizável, com 65 livros em 10 etapas de leitura. Projeto em HTML, CSS e JavaScript puro, sem backend, banco de dados, API paga ou dependências de build. Hospedagem no GitHub Pages e suporte PWA.
+*Ler é aprender a questionar.*
 
-**[Acessar a biblioteca](https://lvdamaceno.github.io/biblioteca-jornada-intelectual/)** · [Minha jornada](https://lvdamaceno.github.io/biblioteca-jornada-intelectual/dashboard.html) · [Diário](https://lvdamaceno.github.io/biblioteca-jornada-intelectual/diario.html)
+Uma biblioteca de leitura estática, mobile first e personalizável, com 65 livros em 10 etapas de leitura. Projeto em HTML, CSS e JavaScript puro, sem backend, banco de dados, API paga ou dependências de build. Hospedagem no GitHub Pages e suporte PWA.
+
+**[Acessar o Marginália](https://lvdamaceno.github.io/marginalia/)** · [Minha jornada](https://lvdamaceno.github.io/marginalia/dashboard.html) · [Diário](https://lvdamaceno.github.io/marginalia/diario.html)
 
 ## Atalhos para editar no GitHub
 
@@ -10,37 +12,35 @@ Status, diário e metas também podem ser marcados pelo próprio site, sem edita
 
 | Arquivo | O que alterar | Edição direta |
 | --- | --- | --- |
-| [`progresso.json`](progresso.json) | Status dos livros | [Editar progresso](https://github.com/lvdamaceno/biblioteca-jornada-intelectual/edit/main/progresso.json) |
-| [`diario.json`](diario.json) | Datas, notas e reflexões | [Editar diário](https://github.com/lvdamaceno/biblioteca-jornada-intelectual/edit/main/diario.json) |
-| [`metas.json`](metas.json) | Ritmo e metas de leitura | [Editar metas](https://github.com/lvdamaceno/biblioteca-jornada-intelectual/edit/main/metas.json) |
-| [`livros.js`](livros.js) | Catálogo, capas e metadados | [Editar livros](https://github.com/lvdamaceno/biblioteca-jornada-intelectual/edit/main/livros.js) |
-| [`etapas.json`](etapas.json) | Divisão das etapas (sem editar JS) | [Editar etapas](https://github.com/lvdamaceno/biblioteca-jornada-intelectual/edit/main/etapas.json) |
-| [`estilo.css`](estilo.css) | Aparência e cores | [Editar estilos](https://github.com/lvdamaceno/biblioteca-jornada-intelectual/edit/main/estilo.css) |
-| [`index.html`](index.html) | Página inicial | [Editar página](https://github.com/lvdamaceno/biblioteca-jornada-intelectual/edit/main/index.html) |
-| [`personalizar.html`](personalizar.html) | Guia e prompt de IA | [Editar guia](https://github.com/lvdamaceno/biblioteca-jornada-intelectual/edit/main/personalizar.html) |
+| [`progresso.json`](progresso.json) | Status dos livros | [Editar progresso](https://github.com/lvdamaceno/marginalia/edit/main/progresso.json) |
+| [`diario.json`](diario.json) | Datas, notas e reflexões | [Editar diário](https://github.com/lvdamaceno/marginalia/edit/main/diario.json) |
+| [`metas.json`](metas.json) | Ritmo e metas de leitura | [Editar metas](https://github.com/lvdamaceno/marginalia/edit/main/metas.json) |
+| [`livros.js`](livros.js) | Catálogo, capas e metadados | [Editar livros](https://github.com/lvdamaceno/marginalia/edit/main/livros.js) |
+| [`etapas.json`](etapas.json) | Divisão das etapas (sem editar JS) | [Editar etapas](https://github.com/lvdamaceno/marginalia/edit/main/etapas.json) |
+| [`estilo.css`](estilo.css) | Aparência e cores | [Editar estilos](https://github.com/lvdamaceno/marginalia/edit/main/estilo.css) |
+| [`index.html`](index.html) | Página inicial | [Editar página](https://github.com/lvdamaceno/marginalia/edit/main/index.html) |
+| [`personalizar.html`](personalizar.html) | Guia e prompt de IA | [Editar guia](https://github.com/lvdamaceno/marginalia/edit/main/personalizar.html) |
 
 Se estiver num fork, abra o arquivo pela primeira coluna e clique no lápis no seu próprio repositório. Os links de edição direta apontam para o original.
 
 ## Prévia
 
-![Página inicial da biblioteca](docs/imagens/biblioteca-home.webp)
+![Página inicial do Marginália](docs/imagens/marginalia-home.webp)
 
-![Catálogo, filtros e progresso de leitura](docs/imagens/biblioteca-catalogo.webp)
-
-*Capturas da versão anterior; a versão 2.0 acrescenta os recursos descritos abaixo.*
+![Catálogo, filtros e progresso de leitura](docs/imagens/marginalia-catalogo.webp)
 
 ## Conheça as páginas da versão 2.0
 
 | Página | O que você pode fazer |
 | --- | --- |
-| [Explorar acervo](https://lvdamaceno.github.io/biblioteca-jornada-intelectual/) | Navegar, pesquisar e filtrar os 65 livros por etapa, status, dificuldade, gênero, tema e avaliação; abrir informações e perguntas de reflexão. |
-| [Minha jornada](https://lvdamaceno.github.io/biblioteca-jornada-intelectual/dashboard.html) | Ver indicadores de leitura, metas mensal e anual, próxima obra recomendada e progresso por etapa. Inclui instruções para configurar metas. |
-| [Diário](https://lvdamaceno.github.io/biblioteca-jornada-intelectual/diario.html) | Consultar registros, datas, notas, citações, ideias e reflexões; filtrar por livro e consultar o guia de preenchimento. |
-| [Mapa do conhecimento](https://lvdamaceno.github.io/biblioteca-jornada-intelectual/mapa.html) | Explorar áreas, livros, autores, conceitos e conexões calculadas por temas compartilhados. |
-| [Linha do tempo](https://lvdamaceno.github.io/biblioteca-jornada-intelectual/linha-do-tempo.html) | Consultar as obras em ordem histórica, com filtro por etapa. |
-| [Calculadora](https://lvdamaceno.github.io/biblioteca-jornada-intelectual/calculadora.html) | Estimar o tempo total e por etapa, com base nas páginas e no ritmo de leitura. |
-| [Hábito](https://lvdamaceno.github.io/biblioteca-jornada-intelectual/habito.html) | Marcar se leu em cada dia, ver o quadro anual e relatórios, e configurar o lembrete diário. |
-| [Personalizar lista](https://lvdamaceno.github.io/biblioteca-jornada-intelectual/personalizar.html) | Copiar um prompt para gerar uma biblioteca própria com IA e ver como configurar os arquivos no GitHub. |
+| [Explorar acervo](https://lvdamaceno.github.io/marginalia/) | Navegar, pesquisar e filtrar os 65 livros por etapa, status, dificuldade, gênero, tema e avaliação; abrir informações e perguntas de reflexão. |
+| [Minha jornada](https://lvdamaceno.github.io/marginalia/dashboard.html) | Ver indicadores de leitura, metas mensal e anual, próxima obra recomendada e progresso por etapa. Inclui instruções para configurar metas. |
+| [Diário](https://lvdamaceno.github.io/marginalia/diario.html) | Consultar registros, datas, notas, citações, ideias e reflexões; filtrar por livro e consultar o guia de preenchimento. |
+| [Mapa do conhecimento](https://lvdamaceno.github.io/marginalia/mapa.html) | Explorar áreas, livros, autores, conceitos e conexões calculadas por temas compartilhados. |
+| [Linha do tempo](https://lvdamaceno.github.io/marginalia/linha-do-tempo.html) | Consultar as obras em ordem histórica, com filtro por etapa. |
+| [Calculadora](https://lvdamaceno.github.io/marginalia/calculadora.html) | Estimar o tempo total e por etapa, com base nas páginas e no ritmo de leitura. |
+| [Hábito](https://lvdamaceno.github.io/marginalia/habito.html) | Marcar se leu em cada dia, ver o quadro anual e relatórios, e configurar o lembrete diário. |
+| [Personalizar lista](https://lvdamaceno.github.io/marginalia/personalizar.html) | Copiar um prompt para gerar uma biblioteca própria com IA e ver como configurar os arquivos no GitHub. |
 
 ## Uso no celular
 
@@ -76,15 +76,15 @@ A configuração é feita uma vez em cada aparelho. Você precisa de um *token* 
 ### 1. Criar o token
 
 1. Entre na sua conta do GitHub e abra [Fine-grained tokens → Generate new token](https://github.com/settings/personal-access-tokens/new).
-2. Em **Token name**, escreva algo como `biblioteca`.
+2. Em **Token name**, escreva algo como `marginalia`.
 3. Em **Expiration**, escolha a validade. Quando vencer, crie outro e repita o passo 2 abaixo.
-4. Em **Repository access**, escolha **Only select repositories** e marque somente o repositório da biblioteca.
+4. Em **Repository access**, escolha **Only select repositories** e marque somente o repositório `marginalia`.
 5. Em **Permissions → Repository permissions**, defina **Contents** como **Read and write**. Não marque mais nada.
 6. Clique em **Generate token** e copie o texto. Ele é mostrado uma única vez.
 
 ### 2. Salvar no aparelho
 
-1. Abra a página [Hábito](https://lvdamaceno.github.io/biblioteca-jornada-intelectual/habito.html).
+1. Abra a página [Hábito](https://lvdamaceno.github.io/marginalia/habito.html).
 2. No fim da página, em **Acesso ao GitHub**, toque em **Configurar token**.
 3. Cole o token e toque em **Salvar token**. Deve aparecer **Token salvo neste aparelho**.
 
@@ -116,8 +116,8 @@ No iPhone, se você usa o app instalado na tela de início, salve o token dentro
 O caminho mais simples é [marcar pelo site](#marcar-pelo-site-sem-editar-json). Sem token, edite os arquivos direto no GitHub:
 
 1. Encontre no acervo o número do livro (por exemplo, 01).
-2. Abra [progresso.json](https://github.com/lvdamaceno/biblioteca-jornada-intelectual/edit/main/progresso.json) e mova o ID para `lendo`.
-3. Abra [diario.json](https://github.com/lvdamaceno/biblioteca-jornada-intelectual/edit/main/diario.json), adicione um registro com o mesmo ID e preencha a data de início e as páginas já lidas.
+2. Abra [progresso.json](https://github.com/lvdamaceno/marginalia/edit/main/progresso.json) e mova o ID para `lendo`.
+3. Abra [diario.json](https://github.com/lvdamaceno/marginalia/edit/main/diario.json), adicione um registro com o mesmo ID e preencha a data de início e as páginas já lidas.
 4. Atualize o diário conforme avança. Ao concluir, preencha a data de conclusão, a avaliação se desejar e mova o ID para `lidos` em `progresso.json`.
 5. Abra **Minha jornada** para acompanhar as metas, o tempo restante e o progresso.
 
@@ -259,9 +259,9 @@ Use números inteiros positivos. As metas mensal e anual são independentes. Os 
 
 A calculadora soma páginas estimadas das obras, descontando o que já foi registrado para livros em andamento quando calcula o restante da jornada. A média informada serve como fallback para obras sem páginas cadastradas. A duração considera dias de leitura por semana. Não há cobrança nem serviços externos para o cálculo.
 
-## Personalizar a biblioteca
+## Personalizar a lista
 
-Abra **[Personalizar lista](https://lvdamaceno.github.io/biblioteca-jornada-intelectual/personalizar.html)** para copiar um prompt completo e gerar os arquivos com uma IA de sua preferência. O site não faz chamadas a uma IA: apenas fornece prompts que você pode levar ao serviço de sua escolha.
+Abra **[Personalizar lista](https://lvdamaceno.github.io/marginalia/personalizar.html)** para copiar um prompt completo e gerar os arquivos com uma IA de sua preferência. O site não faz chamadas a uma IA: apenas fornece prompts que você pode levar ao serviço de sua escolha.
 
 ### Catálogo: livros.js
 

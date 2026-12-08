@@ -1,11 +1,11 @@
-# Handoff — Biblioteca / Jornada Intelectual
+# Handoff — Marginália
 
-> Documento de continuidade técnica para manutenção por desenvolvedores ou assistentes de IA. Última revisão: 8 de dezembro de 2026. Versão funcional: 2.4.0.
+> Documento de continuidade técnica para manutenção por desenvolvedores ou assistentes de IA. Última revisão: 8 de dezembro de 2026. Versão funcional: 3.0.0.
 
 ## 1. Projeto e objetivo
 
-- Repositório: https://github.com/lvdamaceno/biblioteca-jornada-intelectual
-- Site: https://lvdamaceno.github.io/biblioteca-jornada-intelectual/
+- Repositório: https://github.com/lvdamaceno/marginalia
+- Site: https://lvdamaceno.github.io/marginalia/
 - Branch de publicação: `main`, raiz do repositório, via GitHub Pages.
 - Autor: Damaceno Tech — https://damacenotech.com.br/#.
 - Apoio: https://github.com/sponsors/lvdamaceno.
@@ -69,14 +69,14 @@ Os IDs devem ser inteiros, únicos e consecutivos de 1 até N. Cada livro usa t�
 - Menores que 1240px: menu de toque com navegação fixa durante rolagem, expandido sob o cabeçalho. A partir de 1240px: navegação horizontal. Sem JavaScript, links permanecem visíveis.
 - Menores que 768px: filtros avançados inicialmente fechados, hero compacto sem pilha de capas decorativa; foco na leitura. Cartões do catálogo reorganizados para textos em largura total nas telas pequenas.
 - Preserve `aria-expanded`, `aria-controls`, `aria-current`, foco visível, teclado e contraste. Evite scroll horizontal da página. Permita zoom.
-- O service worker usa cache versionado (`v17` na versão 2.4.0) e caminhos relativos ao escopo. A lista `SHELL` precisa incluir novos arquivos essenciais. Ao alterar recursos da aplicação, incremente a versão e confirme a instalação/atualização offline. Capas opcionais não podem impedir a instalação.
+- O service worker usa cache versionado (`v18` na versão 3.0.0) e caminhos relativos ao escopo. A lista `SHELL` precisa incluir novos arquivos essenciais. Ao alterar recursos da aplicação, incremente a versão e confirme a instalação/atualização offline. Capas opcionais não podem impedir a instalação.
 - Dados online são priorizados quando disponíveis, com fallback do cache offline. Não adicionar dependências remotas obrigatórias. Testar a atualização de PWA já instalado e os links em um subdiretório.
 
 ## 5. Desenvolvimento, teste e publicação
 
 ```sh
-git clone https://github.com/lvdamaceno/biblioteca-jornada-intelectual.git
-cd biblioteca-jornada-intelectual
+git clone https://github.com/lvdamaceno/marginalia.git
+cd marginalia
 python3 -m http.server 8000
 ```
 
@@ -87,7 +87,7 @@ node scripts/validate.mjs
 node scripts/test.cjs
 ```
 
-Validação automática: GitHub Actions, workflow **Validar biblioteca**, em push/pull request. Validar antes de commitar e verificar o resultado do workflow a seguir. Commits na branch `main` acionam a publicação pelo GitHub Pages.
+Validação automática: GitHub Actions, workflow **Validar Marginália**, em push/pull request. Validar antes de commitar e verificar o resultado do workflow a seguir. Commits na branch `main` acionam a publicação pelo GitHub Pages.
 
 ### Checklist de regressão
 
@@ -102,10 +102,9 @@ Validação automática: GitHub Actions, workflow **Validar biblioteca**, em pus
 ## 6. Estado entregue e continuidade
 
 - A versão 2.1.0 introduziu o menu mobile, filtros recolhíveis, áreas de toque maiores e cartões com resumo em largura confortável; sem alteração no catálogo, no progresso, no diário ou nas metas.
-- Commit funcional: [7323222](https://github.com/lvdamaceno/biblioteca-jornada-intelectual/commit/73232225f4888b26eedea62e5b18f52f1125f048).
-- [Validação automática do commit mobile](https://github.com/lvdamaceno/biblioteca-jornada-intelectual/actions/runs/48135128117): concluída com sucesso.
+- Commit funcional: [7323222](https://github.com/lvdamaceno/marginalia/commit/73232225f4888b26eedea62e5b18f52f1125f048).
+- [Validação automática do commit mobile](https://github.com/lvdamaceno/marginalia/actions/runs/48135128117): concluída com sucesso.
 - A lógica de navegação foi exercitada com eventos simulados (abrir, Escape, toque externo, link, breakpoint, filtros e cache). A inspeção visual em aparelhos físicos/iOS e os testes de viewport do checklist continuam recomendados para a próxima revisão.
-- As imagens do README são de uma versão anterior, conforme indicação existente; atualizar com capturas mobile e desktop reais em uma próxima revisão visual.
 - Não há migração, infraestrutura adicional nem custo de hospedagem introduzido pela versão 2.1.0.
 
 ### Versão 2.2.0 — hábito de leitura
@@ -118,5 +117,11 @@ Validação automática: GitHub Actions, workflow **Validar biblioteca**, em pus
 - Status no acervo (`setBookStatus` em `dados.js`), formulário do diário e metas (`jornada.js`). Catálogo e etapas seguem editados no GitHub.
 - Gravação coberta por testes com repositório simulado. Layout conferido a 375px no Chrome headless. Gravação testada pelo autor no aparelho com o token real em 8/12/2026.
 - 2.4.0: botão **Comecei a ler** no acervo (`startReading` em `dados.js`).
+
+### Versão 3.0.0 — Marginália
+
+- Projeto, repositório e pasta renomeados (antes `biblioteca-jornada-intelectual`); logo e ícones novos, com fonte em `icons/logo.svg`.
+- `github.js` e `tema.js` ainda leem as chaves antigas do `localStorage`.
+- Pendente no aparelho: reinstalar o app, reativar o lembrete e atualizar o secret `PUSH_SUBSCRIPTION`.
 
 Para dar continuidade, leia este arquivo e o README, consulte o estado atual de `main`, preserve os registros pessoais e aplique mudanças pequenas e verificáveis. Não recrie o projeto do zero.

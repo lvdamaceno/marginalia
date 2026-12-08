@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#173b33">
 <meta name="description" content="Crie uma jornada literária personalizada com ajuda de inteligência artificial e publique sua lista no GitHub.">
-<title>Personalizar lista | Jornada Intelectual</title>
+<title>Personalizar lista | Marginália</title>
 <link rel="stylesheet" href="estilo.css">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="./favicon.ico" sizes="any">
 <link rel="icon" href="./favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Biblioteca">
+<meta name="apple-mobile-web-app-title" content="Marginália">
 <script defer src="personalizar.js"></script>
 <script defer src="tema.js"></script>
 <script defer src="menu.js"></script>
@@ -22,7 +22,7 @@
 <a class="skip" href="#personalizar">Ir para as instruções</a>
 <header class="topbar">
   <div class="shell top-inner">
-    <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M3 7c5-2 9-1 13 3 4-4 8-5 13-3v19c-5-2-9-1-13 2-4-3-8-4-13-2V7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M16 10v17M7 12l5 1M7 16l5 1M20 13l5-1M20 17l5-1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>Biblioteca<span class="brand-dot">.</span><small>JORNADA INTELECTUAL</small></span></a>
+    <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M6 3h15l6 6v20H6V3Z M21 3v6h6" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 13h9M14 18h9M14 23h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M9.5 10.5v5M7.3 11.7l4.4 2.6M11.7 11.7l-4.4 2.6" stroke="#c08f4c" stroke-width="1.5" stroke-linecap="round"/></svg><span>Marginália<span class="brand-dot">.</span><small>LER É QUESTIONAR</small></span></a>
     <button type="button" class="menu-toggle" id="menu-toggle" aria-controls="main-menu" aria-expanded="false" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path class="menu-lines" d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="menu-cross" d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Menu</span></button>
     <nav id="main-menu" class="top-actions" aria-label="Menu principal"><a href="index.html#catalogo" class="toplink">Explorar acervo</a><a href="dashboard.html" class="toplink">Minha jornada</a><a href="diario.html" class="toplink">Diário</a><a href="habito.html" class="toplink">Hábito</a><a href="mapa.html" class="toplink">Mapa</a><a href="linha-do-tempo.html" class="toplink">Linha do tempo</a><a href="calculadora.html" class="toplink">Calculadora</a><a href="personalizar.html" class="toplink" aria-current="page">Personalizar lista</a><button type="button" id="install-app" class="install-app" hidden>Instalar app</button><button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">☾ Tema escuro</button></nav>
   </div>
@@ -33,11 +33,11 @@
   <div class="calc-panel custom-panel">
     <h2>1. Crie sua cópia no GitHub</h2>
     <p>Faça um fork para ter sua própria versão da biblioteca, sem alterar a lista original. Se já tem um fork, use o seu repositório.</p>
-    <a class="hero-link custom-action" href="https://github.com/lvdamaceno/biblioteca-jornada-intelectual/fork" target="_blank" rel="noopener noreferrer">Criar meu fork <span aria-hidden="true">↗</span></a>
+    <a class="hero-link custom-action" href="https://github.com/lvdamaceno/marginalia/fork" target="_blank" rel="noopener noreferrer">Criar meu fork <span aria-hidden="true">↗</span></a>
     <h2>2. Gere sua lista com uma IA</h2>
     <p>Copie o comando abaixo e envie para o ChatGPT ou outra IA de sua preferência. Responda às perguntas sobre seus objetivos e interesses. A IA deverá devolver os conteúdos que você pode usar diretamente nos arquivos.</p>
     <div class="prompt-toolbar"><label for="ai-prompt">Prompt pronto para copiar</label><button type="button" id="copy-prompt" class="hero-link custom-action">Copiar prompt</button></div>
-    <textarea id="ai-prompt" readonly spellcheck="false" rows="16">Você é um curador de leituras e vai criar uma jornada literária personalizada para mim, compatível com o projeto Biblioteca — Jornada Intelectual (HTML, CSS e JavaScript).
+    <textarea id="ai-prompt" readonly spellcheck="false" rows="16">Você é um curador de leituras e vai criar uma jornada literária personalizada para mim, compatível com o projeto Marginália (HTML, CSS e JavaScript).
 
 Antes de gerar a lista, pergunte quais são meus objetivos, assuntos de interesse, nível de leitura, autores ou gêneros preferidos, quantidade de livros e número de etapas desejado. Se eu já tiver fornecido essas informações, use-as. Organize as obras numa ordem progressiva e explique brevemente por que essa ordem faz sentido. Não invente títulos, autores ou edições.
 
@@ -102,19 +102,19 @@ Confira antes de entregar que os IDs, etapas, sintaxe dos arquivos e links de bu
     <h2>3. Atualize os arquivos do seu fork</h2>
     <p>Abra seu repositório no GitHub, selecione a branch <code>main</code> e faça as alterações abaixo. Os links de referência mostram os arquivos originais; edite os correspondentes no <strong>seu fork</strong>.</p>
     <ol class="custom-steps">
-      <li><strong>Catálogo — <a href="https://github.com/lvdamaceno/biblioteca-jornada-intelectual/blob/main/livros.js" target="_blank" rel="noopener noreferrer">livros.js</a></strong><p>Abra o arquivo, clique no ícone de lápis (Edit this file), substitua todo o seu conteúdo pelo primeiro bloco gerado pela IA e clique em <strong>Commit changes</strong>. Copie apenas o código, sem as cercas de Markdown.</p></li>
-      <li><strong>Etapas — <a href="https://github.com/lvdamaceno/biblioteca-jornada-intelectual/blob/main/etapas.json" target="_blank" rel="noopener noreferrer">etapas.json</a></strong><p>Clique no lápis e substitua todo o arquivo pelo segundo bloco JSON. Não precisa editar JavaScript. Salve com <strong>Commit changes</strong>.</p></li>
-      <li><strong>Progresso — <a href="https://github.com/lvdamaceno/biblioteca-jornada-intelectual/blob/main/progresso.json" target="_blank" rel="noopener noreferrer">progresso.json</a></strong><p>Substitua o conteúdo pelo terceiro bloco e salve. A lista <code>lidos</code> define os concluídos; <code>reler</code> define os que você pretende reler. <code>lendo</code> indica os livros em andamento. Os demais são pendentes.</p></li><li><strong>Diário e metas</strong><p>Substitua <code>diario.json</code> e <code>metas.json</code> pelo quarto e quinto blocos. Não publique anotações privadas em repositórios públicos.</p></li>
+      <li><strong>Catálogo — <a href="https://github.com/lvdamaceno/marginalia/blob/main/livros.js" target="_blank" rel="noopener noreferrer">livros.js</a></strong><p>Abra o arquivo, clique no ícone de lápis (Edit this file), substitua todo o seu conteúdo pelo primeiro bloco gerado pela IA e clique em <strong>Commit changes</strong>. Copie apenas o código, sem as cercas de Markdown.</p></li>
+      <li><strong>Etapas — <a href="https://github.com/lvdamaceno/marginalia/blob/main/etapas.json" target="_blank" rel="noopener noreferrer">etapas.json</a></strong><p>Clique no lápis e substitua todo o arquivo pelo segundo bloco JSON. Não precisa editar JavaScript. Salve com <strong>Commit changes</strong>.</p></li>
+      <li><strong>Progresso — <a href="https://github.com/lvdamaceno/marginalia/blob/main/progresso.json" target="_blank" rel="noopener noreferrer">progresso.json</a></strong><p>Substitua o conteúdo pelo terceiro bloco e salve. A lista <code>lidos</code> define os concluídos; <code>reler</code> define os que você pretende reler. <code>lendo</code> indica os livros em andamento. Os demais são pendentes.</p></li><li><strong>Diário e metas</strong><p>Substitua <code>diario.json</code> e <code>metas.json</code> pelo quarto e quinto blocos. Não publique anotações privadas em repositórios públicos.</p></li>
       <li><strong>Capas (opcional)</strong><p>Se quiser exibir capas, envie imagens que você tenha direito de usar à pasta <code>capas/</code> com <strong>Add file → Upload files</strong> e coloque os caminhos correspondentes em <code>livros.js</code>. Sem imagem, o site exibe uma capa tipográfica com título e autor.</p></li>
     </ol>
     <h2>4. Publique sua biblioteca</h2>
     <p>Em seu fork, abra <strong>Settings → Pages</strong>. Em Build and deployment, escolha Deploy from a branch, selecione <code>main</code> e <code>/ (root)</code> e clique em Save. Aguarde a publicação e abra o endereço informado pelo GitHub.</p>
     <p>Confira se a quantidade de livros, etapas, progresso e calculadora correspondem à nova lista.</p>
     <div class="custom-note"><strong>Dica</strong><p>Não precisa alterar a estrutura do site para criar outra coleção. A biblioteca calcula automaticamente os totais, usa os intervalos das etapas e mantém a calculadora sincronizada com o novo catálogo.</p></div>
-    <p><a class="text-link" href="https://github.com/lvdamaceno/biblioteca-jornada-intelectual#personalizar-a-biblioteca" target="_blank" rel="noopener noreferrer">Ver documentação completa no README ↗</a></p>
+    <p><a class="text-link" href="https://github.com/lvdamaceno/marginalia#personalizar-a-lista" target="_blank" rel="noopener noreferrer">Ver documentação completa no README ↗</a></p>
   </div>
 </section>
 </main>
-<footer class="footer"><div class="shell footer-inner"><div><strong>Biblioteca.</strong><p>Uma coleção para ler, refletir e construir suas próprias ideias.</p><a href="https://github.com/sponsors/lvdamaceno" class="sponsor-link" target="_blank" rel="noopener noreferrer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-8-4.7-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.3-8 11-8 11Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Me presenteie com um livro</a></div><div><a href="index.html#catalogo">Voltar ao acervo</a></div></div><div class="shell footer-credit"><span>Desenvolvido por <a href="https://damacenotech.com.br/#" target="_blank" rel="noopener noreferrer"><img src="icons/damacenotech-icone-roxo.webp" alt="" width="28" height="28" class="footer-credit-logo">DMCN Tech</a></span></div></footer>
+<footer class="footer"><div class="shell footer-inner"><div><strong>Marginália.</strong><p>Uma coleção para ler, refletir e construir suas próprias ideias.</p><a href="https://github.com/sponsors/lvdamaceno" class="sponsor-link" target="_blank" rel="noopener noreferrer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-8-4.7-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.3-8 11-8 11Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Me presenteie com um livro</a></div><div><a href="index.html#catalogo">Voltar ao acervo</a></div></div><div class="shell footer-credit"><span>Desenvolvido por <a href="https://damacenotech.com.br/#" target="_blank" rel="noopener noreferrer"><img src="icons/damacenotech-icone-roxo.webp" alt="" width="28" height="28" class="footer-credit-logo">DMCN Tech</a></span></div></footer>
 </body>
 </html>
