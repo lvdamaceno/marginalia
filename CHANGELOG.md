@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 2.3.0 — 2026-12-08
+- Status dos livros, diário e metas editáveis pelo próprio site, usando o mesmo token da página Hábito.
+- Marcar um livro como Lendo ou Lido preenche a data de início ou conclusão no diário, se estiver vazia.
+
 ## 2.2.0 — 2026-12-08
 - Página Hábito: marcação diária (li / não li) gravada no GitHub, quadro anual de quadradinhos e relatórios.
 - Lembrete diário por notificação push, enviado pelo GitHub Actions.

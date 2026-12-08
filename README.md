@@ -69,17 +69,21 @@ Se estiver num fork, abra o arquivo pela primeira coluna e clique no lápis no s
 
 ## Guia rápido: como registrar uma leitura
 
+**Pelo site:** salve o token na página **Hábito** (veja abaixo). Nesse aparelho aparecem o seletor **Marcar como** em cada livro do acervo, o formulário do **Diário** e os campos de metas em **Minha jornada**. Ao marcar Lendo ou Lido, a data de início ou conclusão é preenchida no diário, se estiver vazia (numa releitura, ajuste as datas no formulário).
+
+**Direto no GitHub (sem token):**
+
 1. Encontre no acervo o número do livro (por exemplo, 01).
 2. Abra [progresso.json](https://github.com/lvdamaceno/biblioteca-jornada-intelectual/edit/main/progresso.json) e mova o ID para `lendo`.
 3. Abra [diario.json](https://github.com/lvdamaceno/biblioteca-jornada-intelectual/edit/main/diario.json), adicione um registro com o mesmo ID e preencha a data de início e as páginas já lidas.
 4. Atualize o diário conforme avança. Ao concluir, preencha a data de conclusão, a avaliação se desejar e mova o ID para `lidos` em `progresso.json`.
 5. Abra **Minha jornada** para acompanhar as metas, o tempo restante e o progresso.
 
-Em cada edição no GitHub, clique em **Commit changes**, confirme na branch `main` e aguarde a publicação. Se estiver trabalhando em um fork, edite os arquivos do seu repositório. Os JSONs são a fonte de verdade; apenas a página **Hábito** grava no GitHub (veja abaixo).
+Em cada edição no GitHub, clique em **Commit changes**, confirme na branch `main` e aguarde a publicação. Se estiver trabalhando em um fork, edite os arquivos do seu repositório. Os JSONs são a fonte de verdade; o site só grava neles quando há um token salvo no aparelho.
 
 ## Hábito diário e lembrete
 
-A página **Hábito** grava cada dia em [`habito.json`](habito.json) pela API do GitHub. É a única página que escreve no repositório e, para isso, pede um token *fine-grained* limitado a este repositório, com **Contents: Read and write**. O token fica no `localStorage` do navegador, que é compartilhado com todos os sites em `<usuário>.github.io`; não use em aparelho de terceiros. Como o repositório é público, o histórico também é.
+A página **Hábito** grava cada dia em [`habito.json`](habito.json) pela API do GitHub. Para gravar (aqui e no acervo, diário e metas), o site pede um token *fine-grained* limitado a este repositório, com **Contents: Read and write**. O token fica no `localStorage` do navegador, que é compartilhado com todos os sites em `<usuário>.github.io`; não use em aparelho de terceiros. Como o repositório é público, o histórico também é.
 
 Para ativar o lembrete (padrão: 20h de Brasília):
 
@@ -131,7 +135,7 @@ Ao concluir, mova-o para `lidos`:
 
 Os exemplos são ilustrativos; preserve os demais IDs do seu arquivo. Um ID não pode aparecer em mais de uma lista. Releituras e livros em andamento ainda contam como trabalho a fazer nesta jornada, até serem concluídos.
 
-Para salvar, clique no lápis, edite o JSON, clique em **Commit changes** e publique na branch `main`. Aguarde o GitHub Pages. A página não grava progresso no navegador.
+Para salvar, clique no lápis, edite o JSON, clique em **Commit changes** e publique na branch `main`. Aguarde o GitHub Pages. O progresso nunca fica salvo no navegador.
 
 ## Diário de leitura
 

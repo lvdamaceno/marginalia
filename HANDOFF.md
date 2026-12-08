@@ -1,6 +1,6 @@
 # Handoff — Biblioteca / Jornada Intelectual
 
-> Documento de continuidade técnica para manutenção por desenvolvedores ou assistentes de IA. Última revisão: 8 de dezembro de 2026. Versão funcional: 2.2.0.
+> Documento de continuidade técnica para manutenção por desenvolvedores ou assistentes de IA. Última revisão: 8 de dezembro de 2026. Versão funcional: 2.3.0.
 
 ## 1. Projeto e objetivo
 
@@ -15,8 +15,8 @@
 
 1. Priorizar o celular: menu compacto, leitura confortável, campos grandes e navegação por toque. Manter desktop responsivo.
 2. Manter a paleta original: papel claro (`#f7f5ef`), verde escuro (`#173b33`) em destaques, dourado e cards claros. Tema escuro é opcional, neutro, e escolhido pelo usuário.
-3. Toda a aplicação deve permanecer estática, gratuita no GitHub Pages, sem backend, login, banco de dados, build obrigatório, API paga ou tokens embutidos no código. Exceção aprovada: a página Hábito usa um token do próprio usuário, salvo só no navegador dele.
-4. Os dados pessoais de leitura são editados diretamente no GitHub, não por armazenamento no navegador. Apenas a preferência visual e o token da página Hábito podem persistir localmente. Só essa página grava no repositório (`habito.json` e `lembrete.json`), via API do GitHub.
+3. Toda a aplicação deve permanecer estática, gratuita no GitHub Pages, sem backend, login, banco de dados, build obrigatório, API paga ou tokens embutidos no código. Exceção aprovada: a gravação usa um token do próprio usuário, salvo só no navegador dele.
+4. Os dados de leitura ficam no GitHub, não no navegador. Apenas a preferência visual e o token podem persistir localmente. Com token, o site grava via API em `habito.json`, `lembrete.json`, `progresso.json`, `diario.json` e `metas.json`; sem token, nenhum controle de edição aparece (exceto na página Hábito).
 5. Não modificar o acervo nem os registros pessoais sem solicitação. Não publicar anotações sensíveis em repositório público.
 6. Manter PWA instalável, capas locais quando disponíveis, fallback de capa, links relativos (inclusive em forks/subdiretórios) e acessibilidade.
 
@@ -34,6 +34,7 @@
 | [.github/workflows/lembrete.yml](.github/workflows/lembrete.yml), [scripts/lembrete.cjs](scripts/lembrete.cjs), [scripts/configurar-push.mjs](scripts/configurar-push.mjs) | Envio do lembrete (`web-push@3.6.7` só no workflow) e geração das chaves |
 | [calculadora.html](calculadora.html) | Estimativa de duração por páginas e etapas |
 | [personalizar.html](personalizar.html) / [personalizar.js](personalizar.js) | Prompt de IA e instruções de personalização com cópia local |
+| [github.js](github.js) | Token, leitura e gravação pela API do GitHub |
 | [dados.js](dados.js) | Carregamento/normalização dos dados e funções compartilhadas |
 | [livros.js](livros.js) | Catálogo (`const BOOKS = [...];`) |
 | [etapas.json](etapas.json) | Intervalos, nomes, rótulos e descrições das etapas |
@@ -68,7 +69,7 @@ Os IDs devem ser inteiros, únicos e consecutivos de 1 até N. Cada livro usa t�
 - Menores que 1240px: menu de toque com navegação fixa durante rolagem, expandido sob o cabeçalho. A partir de 1240px: navegação horizontal. Sem JavaScript, links permanecem visíveis.
 - Menores que 768px: filtros avançados inicialmente fechados, hero compacto sem pilha de capas decorativa; foco na leitura. Cartões do catálogo reorganizados para textos em largura total nas telas pequenas.
 - Preserve `aria-expanded`, `aria-controls`, `aria-current`, foco visível, teclado e contraste. Evite scroll horizontal da página. Permita zoom.
-- O service worker usa cache versionado (`v15` na versão 2.2.0) e caminhos relativos ao escopo. A lista `SHELL` precisa incluir novos arquivos essenciais. Ao alterar recursos da aplicação, incremente a versão e confirme a instalação/atualização offline. Capas opcionais não podem impedir a instalação.
+- O service worker usa cache versionado (`v16` na versão 2.3.0) e caminhos relativos ao escopo. A lista `SHELL` precisa incluir novos arquivos essenciais. Ao alterar recursos da aplicação, incremente a versão e confirme a instalação/atualização offline. Capas opcionais não podem impedir a instalação.
 - Dados online são priorizados quando disponíveis, com fallback do cache offline. Não adicionar dependências remotas obrigatórias. Testar a atualização de PWA já instalado e os links em um subdiretório.
 
 ## 5. Desenvolvimento, teste e publicação
@@ -111,5 +112,10 @@ Validação automática: GitHub Actions, workflow **Validar biblioteca**, em pus
 
 - Lembrete padrão às 20h (America/Sao_Paulo), verificado de hora em hora; secrets `VAPID_PRIVATE_KEY` (já criado) e `PUSH_SUBSCRIPTION`.
 - Configurado e testado em 8/12/2026: gravação pela API e notificação push no aparelho do autor. O envio no horário agendado ainda não foi observado.
+
+### Versão 2.3.0 — edição pelo site
+
+- Status no acervo (`setBookStatus` em `dados.js`), formulário do diário e metas (`jornada.js`). Catálogo e etapas seguem editados no GitHub.
+- Gravação coberta por testes com repositório simulado. Layout conferido a 375px no Chrome headless. Falta testar no aparelho com o token real.
 
 Para dar continuidade, leia este arquivo e o README, consulte o estado atual de `main`, preserve os registros pessoais e aplique mudanças pequenas e verificáveis. Não recrie o projeto do zero.

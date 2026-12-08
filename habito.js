@@ -34,15 +34,9 @@ function habitStats(dias, today) {
 (() => {
   if (!document.getElementById('heatmap')) return;
   const $ = id => document.getElementById(id);
-  const TOKEN_KEY = 'biblioteca-habito-token';
-  // Em um fork, o repositório é deduzido do endereço do GitHub Pages.
-  const owner = location.hostname.endsWith('.github.io') ? location.hostname.split('.')[0] : 'lvdamaceno';
-  const repo = (location.hostname.endsWith('.github.io') && location.pathname.split('/')[1]) || 'biblioteca-jornada-intelectual';
-  const API = `https://api.github.com/repos/${owner}/${repo}/contents/`;
   const WEEKDAYS = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
   let dias = {}, config = {ativo: true, hora: 20, fuso: 'America/Sao_Paulo', chavePublica: ''};
 
-  const getToken = () => { try { return localStorage.getItem(TOKEN_KEY) || ''; } catch { return ''; } };
   const say = (id, text) => { $(id).textContent = text; };
   const el = (tag, text, className) => {
     const node = document.createElement(tag);
@@ -53,46 +47,20 @@ function habitStats(dias, today) {
   const br = iso => iso.split('-').reverse().join('/');
   const label = value => value === true ? 'li' : value === false ? 'não li' : 'sem registro';
 
-  async function github(file, options = {}) {
-    const response = await fetch(API + file, {...options, cache: 'no-store', headers: {Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + getToken()}});
-    if (!response.ok) {
-      const error = Error(response.status === 401 ? 'Token inválido ou expirado.' : response.status === 403 || response.status === 404 ? 'O token não tem acesso de escrita (Contents) a este repositório.' : 'O GitHub respondeu ' + response.status + '.');
-      error.status = response.status;
-      throw error;
-    }
-    return response.json();
-  }
-  const decode = content => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(content.replace(/\n/g, '')), c => c.charCodeAt(0))));
-  const encode = data => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(data, null, 2) + '\n')));
-
   async function load(file) {
     // Com token, lê direto do GitHub: o Pages leva alguns minutos para republicar.
-    if (getToken()) {
-      try { return decode((await github(file + '?ref=main')).content); } catch (error) { say('data-warning', 'Exibindo a versão publicada. ' + error.message); }
+    if (GitHub.token()) {
+      try { return await GitHub.read(file); } catch (error) { say('data-warning', 'Exibindo a versão publicada. ' + error.message); }
     }
     const response = await fetch(file, {cache: 'no-store'});
     if (!response.ok) throw Error('HTTP ' + response.status);
     return response.json();
   }
 
-  async function save(file, change, message) {
-    for (let attempt = 0; ; attempt++) {
-      const current = await github(file + '?ref=main');
-      const data = decode(current.content);
-      change(data);
-      try {
-        await github(file, {method: 'PUT', body: JSON.stringify({message, content: encode(data), sha: current.sha, branch: 'main'})});
-        return data;
-      } catch (error) {
-        if (error.status !== 409 || attempt) throw error;
-      }
-    }
-  }
-
   async function mark(value) {
     const date = $('mark-date').value;
     if (!date || date > todayIn(config.fuso)) return say('mark-status', 'Escolha uma data até hoje.');
-    if (!getToken()) {
+    if (!GitHub.token()) {
       $('token-panel').open = true;
       return say('mark-status', 'Configure o token abaixo para gravar no GitHub.');
     }
@@ -100,7 +68,7 @@ function habitStats(dias, today) {
     buttons.forEach(b => { b.disabled = true; });
     say('mark-status', 'Salvando…');
     try {
-      const data = await save('habito.json', data => {
+      const data = await GitHub.save('habito.json', data => {
         if (value === null) delete data.dias[date];
         else data.dias[date] = value;
         data.dias = Object.fromEntries(Object.entries(data.dias).sort());
@@ -200,14 +168,14 @@ function habitStats(dias, today) {
   }
 
   async function saveReminder() {
-    if (!getToken()) {
+    if (!GitHub.token()) {
       $('token-panel').open = true;
       return say('reminder-status', 'Configure o token abaixo para gravar no GitHub.');
     }
     const hora = Number($('reminder-hour').value), ativo = $('reminder-active').checked;
     say('reminder-status', 'Salvando…');
     try {
-      config = await save('lembrete.json', data => Object.assign(data, {hora, ativo}), `Lembrete: ${ativo ? hora + 'h' : 'desativado'}`);
+      config = await GitHub.save('lembrete.json', data => Object.assign(data, {hora, ativo}), `Lembrete: ${ativo ? hora + 'h' : 'desativado'}`);
       say('reminder-status', ativo ? `Lembrete diário às ${hora}h.` : 'Lembrete desativado.');
     } catch (error) {
       say('reminder-status', 'Não foi possível salvar. ' + error.message);
@@ -231,7 +199,7 @@ function habitStats(dias, today) {
       option.value = value;
       return option;
     }));
-    say('token-state', getToken() ? 'Token salvo neste aparelho.' : 'Nenhum token neste aparelho.');
+    say('token-state', GitHub.token() ? 'Token salvo neste aparelho.' : 'Nenhum token neste aparelho.');
     render();
   }
 
@@ -252,12 +220,12 @@ function habitStats(dias, today) {
   $('token-save').addEventListener('click', () => {
     const token = $('token').value.trim();
     if (!token) return;
-    try { localStorage.setItem(TOKEN_KEY, token); } catch { return say('token-state', 'O navegador bloqueou o armazenamento.'); }
+    try { GitHub.setToken(token); } catch { return say('token-state', 'O navegador bloqueou o armazenamento.'); }
     $('token').value = '';
     reload();
   });
   $('token-remove').addEventListener('click', () => {
-    try { localStorage.removeItem(TOKEN_KEY); } catch { /* indisponível */ }
+    try { GitHub.setToken(''); } catch { /* indisponível */ }
     reload();
   });
   reload();

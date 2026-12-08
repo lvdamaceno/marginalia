@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#173b33">
 <meta name="description" content="Uma jornada de leitura em 65 livros, da ficção aos grandes debates da filosofia, política, economia e sociedade.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'">
 <title>Biblioteca | Jornada Intelectual</title>
 <link rel="stylesheet" href="estilo.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -14,6 +15,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Biblioteca">
 <script defer src="livros.js"></script>
+<script defer src="github.js"></script>
 <script defer src="dados.js"></script>
 <script defer src="app.js"></script>
 <script defer src="tema.js"></script>
@@ -50,7 +52,7 @@
     </div>
     <progress id="progress-bar" max="65" value="0" aria-label="Livros concluídos" hidden></progress>
     <p id="progress-status" class="progress-status" hidden></p>
-    <p id="progress-hint" class="progress-hint">Atualize o arquivo <code>progresso.json</code> no GitHub. A leitura em andamento e as releituras ainda contam como leituras a fazer nesta jornada.</p><div class="progress-guide-actions"><a class="guide-action" href="https://github.com/lvdamaceno/biblioteca-jornada-intelectual/edit/main/progresso.json" target="_blank" rel="noopener noreferrer">Editar progresso <span aria-hidden="true">↗</span></a><a class="text-link" href="diario.html">Registrar no diário</a></div><details class="edit-guide"><summary>Como marcar um livro como lido, lendo ou a reler</summary><ol class="guide-steps"><li>Abra o arquivo no GitHub pelo link de edição e entre na sua conta, se necessário.</li><li>Altere apenas os valores do JSON, mantendo chaves, aspas, colchetes e vírgulas.</li><li>Clique em <strong>Commit changes</strong>, confirme na branch <code>main</code> e aguarde a publicação do GitHub Pages.</li><li>Volte à biblioteca e recarregue a página.</li></ol><p class="guide-note">Em um fork, edite o arquivo equivalente no seu próprio repositório. Os atalhos de edição acima apontam para a biblioteca original.</p><dl class="guide-fields"><div><dt><code>lidos</code></dt><dd>IDs dos livros concluídos nesta jornada.</dd></div><div><dt><code>lendo</code></dt><dd>IDs dos livros que está lendo ou relendo agora.</dd></div><div><dt><code>reler</code></dt><dd>IDs que já leu anteriormente e deseja reler.</dd></div><div><dt><code>Pendente</code></dt><dd>Livros ausentes das três listas.</dd></div></dl><h4>Exemplo: comecei a reler o livro 01</h4><pre class="guide-code"><code>{
+    <p id="progress-hint" class="progress-hint">Marque o status em cada livro. Para gravar pelo site, configure o token na <a class="text-link" href="habito.html">página Hábito</a>. A leitura em andamento e as releituras ainda contam como leituras a fazer nesta jornada.</p><div class="progress-guide-actions"><a class="guide-action" href="https://github.com/lvdamaceno/biblioteca-jornada-intelectual/edit/main/progresso.json" target="_blank" rel="noopener noreferrer">Editar progresso <span aria-hidden="true">↗</span></a><a class="text-link" href="diario.html">Registrar no diário</a></div><details class="edit-guide"><summary>Como marcar um livro como lido, lendo ou a reler</summary><ol class="guide-steps"><li>Abra o arquivo no GitHub pelo link de edição e entre na sua conta, se necessário.</li><li>Altere apenas os valores do JSON, mantendo chaves, aspas, colchetes e vírgulas.</li><li>Clique em <strong>Commit changes</strong>, confirme na branch <code>main</code> e aguarde a publicação do GitHub Pages.</li><li>Volte à biblioteca e recarregue a página.</li></ol><p class="guide-note">Em um fork, edite o arquivo equivalente no seu próprio repositório. Os atalhos de edição acima apontam para a biblioteca original.</p><dl class="guide-fields"><div><dt><code>lidos</code></dt><dd>IDs dos livros concluídos nesta jornada.</dd></div><div><dt><code>lendo</code></dt><dd>IDs dos livros que está lendo ou relendo agora.</dd></div><div><dt><code>reler</code></dt><dd>IDs que já leu anteriormente e deseja reler.</dd></div><div><dt><code>Pendente</code></dt><dd>Livros ausentes das três listas.</dd></div></dl><h4>Exemplo: comecei a reler o livro 01</h4><pre class="guide-code"><code>{
   "lidos": [],
   "reler": [
     2,

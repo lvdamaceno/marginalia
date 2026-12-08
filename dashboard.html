@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#173b33">
 <meta name="description" content="Acompanhe seu progresso, metas e próximas leituras.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'">
 <title>Dashboard | Jornada Intelectual</title>
 <link rel="stylesheet" href="estilo.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -14,6 +15,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Biblioteca">
 <script defer src="livros.js"></script>
+<script defer src="github.js"></script>
 <script defer src="dados.js"></script>
 <script defer src="jornada.js"></script>
 <script defer src="tema.js"></script>
@@ -31,7 +33,7 @@
 </header>
 <main id="inicio"><section id="conteudo" class="shell calculator journey-page"><div class="calc-heading"><p class="kicker">VISÃO GERAL</p><h1>Minha jornada.</h1><p class="muted">Acompanhe seu progresso, metas e próximas leituras.</p></div><p class="calc-note" id="data-warning" role="status"></p>
 <div id="dashboard-metrics" class="metric-grid"></div>
-<div class="journey-grid"><section class="calc-panel"><h2>Metas de leitura</h2><p class="calc-note">As metas contam os livros marcados como Lido com data de conclusão no diário, dentro do mês ou ano corrente.</p><div id="dashboard-goals"></div><a class="guide-action" href="https://github.com/lvdamaceno/biblioteca-jornada-intelectual/edit/main/metas.json" target="_blank" rel="noopener noreferrer">Editar minhas metas <span aria-hidden="true">↗</span></a><details class="edit-guide"><summary>Como configurar as metas</summary><ol class="guide-steps"><li>Abra o arquivo no GitHub pelo link de edição e entre na sua conta, se necessário.</li><li>Altere apenas os valores do JSON, mantendo chaves, aspas, colchetes e vírgulas.</li><li>Clique em <strong>Commit changes</strong>, confirme na branch <code>main</code> e aguarde a publicação do GitHub Pages.</li><li>Volte à biblioteca e recarregue a página.</li></ol><p class="guide-note">Em um fork, edite o arquivo equivalente no seu próprio repositório. Os atalhos de edição acima apontam para a biblioteca original.</p><h3>Exemplo: 2 livros por mês e 30 páginas por dia</h3><pre class="guide-code"><code>{
+<div class="journey-grid"><section class="calc-panel"><h2>Metas de leitura</h2><p class="calc-note">As metas contam os livros marcados como Lido com data de conclusão no diário, dentro do mês ou ano corrente.</p><div id="dashboard-goals"></div><form id="goals-form" class="edit-form" hidden><div class="edit-grid"><label for="goal-month">Livros por mês<input type="number" id="goal-month" class="journey-select" min="1" step="1" required inputmode="numeric"></label><label for="goal-year">Livros por ano<input type="number" id="goal-year" class="journey-select" min="1" step="1" required inputmode="numeric"></label><label for="goal-pages">Páginas por dia<input type="number" id="goal-pages" class="journey-select" min="1" step="1" required inputmode="numeric"></label><label for="goal-days">Dias por semana<input type="number" id="goal-days" class="journey-select" min="1" step="1" required inputmode="numeric" max="7"></label></div><div class="progress-guide-actions"><button type="submit" class="guide-action" id="goals-save">Salvar metas</button></div><p class="calc-note" id="goals-status" role="status"></p></form><p class="calc-note">Para gravar pelo site, configure o token na <a class="text-link" href="habito.html">página Hábito</a>.</p><a class="guide-action" href="https://github.com/lvdamaceno/biblioteca-jornada-intelectual/edit/main/metas.json" target="_blank" rel="noopener noreferrer">Editar minhas metas <span aria-hidden="true">↗</span></a><details class="edit-guide"><summary>Como configurar as metas</summary><ol class="guide-steps"><li>Abra o arquivo no GitHub pelo link de edição e entre na sua conta, se necessário.</li><li>Altere apenas os valores do JSON, mantendo chaves, aspas, colchetes e vírgulas.</li><li>Clique em <strong>Commit changes</strong>, confirme na branch <code>main</code> e aguarde a publicação do GitHub Pages.</li><li>Volte à biblioteca e recarregue a página.</li></ol><p class="guide-note">Em um fork, edite o arquivo equivalente no seu próprio repositório. Os atalhos de edição acima apontam para a biblioteca original.</p><h3>Exemplo: 2 livros por mês e 30 páginas por dia</h3><pre class="guide-code"><code>{
   "mensal": 2,
   "anual": 24,
   "paginasPorDia": 30,
