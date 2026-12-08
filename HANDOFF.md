@@ -24,9 +24,9 @@
 
 | Arquivo | Responsabilidade |
 | --- | --- |
-| [index.html](index.html) / [app.js](app.js) | Catálogo, cartões, pesquisa, filtros, detalhes, compartilhamento, prompts e calculadora |
+| [index.html](index.html) / [app.js](app.js) | Catálogo, cartões (minimizáveis), marcação de status e início de leitura, pesquisa, filtros, detalhes, compartilhamento, prompts e calculadora |
 | [dashboard.html](dashboard.html) / [jornada.js](jornada.js) | Indicadores, metas, progresso, próximas leituras; também renderização das páginas de estudo |
-| [diario.html](diario.html) | Diário e guia de preenchimento |
+| [diario.html](diario.html) | Diário, formulário de registro (em `jornada.js`) e guia de preenchimento |
 | [mapa.html](mapa.html) | Mapa de conhecimento por temas |
 | [linha-do-tempo.html](linha-do-tempo.html) | Cronologia das obras |
 | [habito.html](habito.html) / [habito.js](habito.js) | Marcação diária, quadro de quadradinhos, relatórios e lembrete |
@@ -122,6 +122,18 @@ Validação automática: GitHub Actions, workflow **Validar Marginália**, em pu
 
 - Projeto, repositório e pasta renomeados (antes `biblioteca-jornada-intelectual`); logo e ícones novos, com fonte em `icons/logo.svg`.
 - `github.js` e `tema.js` ainda leem as chaves antigas do `localStorage`.
-- Pendente no aparelho: reinstalar o app, reativar o lembrete e atualizar o secret `PUSH_SUBSCRIPTION`.
+
+### Versões 3.0.1 a 3.1.0 — ajustes de interface
+
+- Ícone atual: marcador de página com a letra M; favicon em SVG (`icons/logo.svg`).
+- Campos de data: CSS próprio para o iPhone, com a data centralizada (`estilo.css`).
+- Acervo abre só os livros em **Lendo**, ou o primeiro da lista (`render` e `collapseToggle` em `app.js`); impressão mostra tudo.
+- Controles de edição exigem token salvo no navegador ou app; ao trocar de aparelho ou reinstalar, salvar de novo na página Hábito.
+
+## 7. Pendências
+
+- Lembrete: o secret `PUSH_SUBSCRIPTION` é anterior à mudança de endereço. Reativar em **Hábito → Ativar neste aparelho** e atualizar o secret; testar em Actions.
+- Observar um envio do lembrete no horário agendado.
+- [Issue #2](https://github.com/lvdamaceno/marginalia/issues/2): proteger os dados pessoais (proposta: repositório privado). Aguarda decisão do autor; não implementar sem pedido.
 
 Para dar continuidade, leia este arquivo e o README, consulte o estado atual de `main`, preserve os registros pessoais e aplique mudanças pequenas e verificáveis. Não recrie o projeto do zero.
