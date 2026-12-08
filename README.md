@@ -1,16 +1,18 @@
 # Biblioteca — Jornada Intelectual
 
-Uma biblioteca estática, responsiva e personalizável, com 65 livros em 10 etapas de leitura. Desenvolvida em HTML, CSS e JavaScript puro. Sem backend, banco de dados, login, dependências ou processo de build.
+Uma biblioteca estática e responsiva para acompanhar uma jornada de leitura pela literatura, filosofia, política, economia e sociedade. Desenvolvida em HTML, CSS e JavaScript puro, com suporte à instalação como Progressive Web App (PWA). Sem backend, banco de dados, login ou dependências de build.
+
+**[Acessar a biblioteca](https://lvdamaceno.github.io/biblioteca-jornada-intelectual/)**
+
+## Prévia
+
+![Página inicial da biblioteca](docs/imagens/biblioteca-home.webp)
+
+![Catálogo, filtros e progresso de leitura](docs/imagens/biblioteca-catalogo.webp)
 
 ## Executar localmente
 
-No repositório original, execute a partir da raiz:
-
-```sh
-python3 -m http.server 8000 --directory dist
-```
-
-Se você baixou a versão para GitHub Pages, na qual o `index.html` está na raiz, use:
+Clone ou baixe o repositório e execute o seguinte comando na raiz:
 
 ```sh
 python3 -m http.server 8000
@@ -20,7 +22,7 @@ Abra [http://localhost:8000](http://localhost:8000). Abrir o HTML diretamente pe
 
 ## Estrutura dos arquivos
 
-Na versão exportada para GitHub Pages, os arquivos estão na raiz. No projeto original, ficam em `dist/`.
+Os arquivos principais estão na raiz do repositório.
 
 | Arquivo | Finalidade |
 | --- | --- |
@@ -30,7 +32,22 @@ Na versão exportada para GitHub Pages, os arquivos estão na raiz. No projeto o
 | `livros.js` | Lista de livros, autores, resumos, capas e links |
 | `progresso.json` | Números dos livros que você já leu |
 | `capas/` | Imagens locais das capas |
+| `manifest.webmanifest` | Identidade e configurações de instalação PWA |
+| `pwa.js` | Registro do service worker e botão de instalação |
+| `sw.js` | Cache e acesso offline |
+| `icons/` | Ícones da aplicação |
+| `docs/imagens/` | Capturas de tela do README |
 | `.nojekyll` | Evita processamento desnecessário pelo Jekyll no GitHub Pages |
+
+## Instalar como aplicativo (PWA)
+
+- **Chrome e Edge (computador):** abra o site e use a opção de instalar aplicativo na barra de endereço ou no menu do navegador.
+- **Android:** abra o site no Chrome e toque em **Instalar app**, quando aparecer, ou na opção de instalação do menu.
+- **iPhone e iPad:** abra o site no Safari, toque em **Compartilhar → Adicionar à Tela de Início**.
+
+Depois do primeiro acesso online e da conclusão do cache, o catálogo, as capas locais e o último progresso disponível podem ser acessados offline. Os links externos, como os da Amazon, precisam de conexão. Ao voltar à internet, o aplicativo prioriza os arquivos atualizados do servidor, incluindo `progresso.json`.
+
+A instalação depende do suporte do navegador e de HTTPS (ou localhost em desenvolvimento). Consulte a [documentação da MDN sobre PWAs instaláveis](https://developer.mozilla.org/pt-BR/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable).
 
 ## Como marcar os livros como lidos
 
@@ -56,7 +73,7 @@ A página marcará os três livros como **Lido** e calculará o total e percentu
 
 ### Alterar pelo próprio GitHub
 
-1. Abra `progresso.json` no seu repositório (em `dist/` se o projeto mantiver a estrutura original).
+1. Abra `progresso.json` na raiz do seu repositório.
 2. Clique no ícone de lápis (Edit this file).
 3. Atualize a lista de IDs.
 4. Clique em **Commit changes** e salve na branch que publica o site.
@@ -144,7 +161,7 @@ Execute o servidor HTTP local descrito acima e confirme se:
 
 ## Publicar com GitHub Pages
 
-1. Se você tiver o projeto original com pasta `dist/`, copie seu conteúdo para a raiz do repositório que será publicado. Se tiver o ZIP exportado, basta extrair os arquivos na raiz.
+1. Certifique-se de que `index.html`, `sw.js` e os demais arquivos estejam na raiz do seu repositório.
 2. Envie os arquivos ao seu repositório.
 3. Abra **Settings → Pages**.
 4. Em **Build and deployment**, selecione **Deploy from a branch**.

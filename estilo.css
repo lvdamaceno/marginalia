@@ -27,3 +27,6 @@
 .read-badge{white-space:nowrap;color:#285a38;background:#e4efe0;border:1px solid #b9d0b8;border-radius:4px;padding:1px 6px;font-size:11px;font-weight:750}
 .book.is-read{border-color:#a8bea8}
 @media(max-width:350px){.reading-progress{padding:13px}.progress-count{font-size:19px}.progress-percent{font-size:22px}}
+
+/* Instalação do aplicativo, quando oferecida pelo navegador. */
+.top-actions{display:flex;align-items:center;justify-content:flex-end;gap:16px;flex-wrap:wrap}.install-app{border:1px solid #173b33;background:#173b33;color:#fffefa;border-radius:5px;padding:7px 12px;font-size:13px;font-weight:700;cursor:pointer}.install-app[hidden]{display:none}.install-app:hover{background:#2b5145}@media(max-width:660px){.top-actions{gap:8px}.install-app{font-size:11px;padding:5px 8px}.top-actions:has(.install-app:not([hidden])) .toplink{display:none}}
