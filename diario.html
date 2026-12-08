@@ -28,7 +28,7 @@
   </div>
 </header>
 <main id="inicio"><section id="conteudo" class="shell calculator journey-page"><div class="calc-heading"><p class="kicker">LEIA. REFLITA. REGISTRE.</p><h1>Diário de leitura.</h1><p class="muted">Guarde suas ideias, perguntas, contrapontos e descobertas.</p></div><p class="calc-note" id="data-warning" role="status"></p>
-<section class="calc-panel journal-guide"><h2>Como registrar</h2><p>Edite <a class="text-link" href="https://github.com/lvdamaceno/biblioteca-jornada-intelectual/blob/main/diario.json">diario.json</a> no seu repositório GitHub. Os registros serão exibidos automaticamente após a publicação. Como o repositório é público, não coloque informações privadas.</p><details><summary>Exemplo de registro</summary><pre>{
+<section class="calc-panel journal-guide"><h2>Como preencher o diário</h2><p>O diário é salvo em <code>diario.json</code> no GitHub. Crie um registro para cada livro sobre o qual deseja escrever e atualize-o conforme avança. Não há formulário de gravação no site.</p><a class="guide-action" href="https://github.com/lvdamaceno/biblioteca-jornada-intelectual/edit/main/diario.json" target="_blank" rel="noopener noreferrer">Editar meu diário <span aria-hidden="true">↗</span></a><p class="guide-note"><strong>Privacidade:</strong> o repositório e o site são públicos. Não publique informações íntimas ou sensíveis.</p><details class="edit-guide"><summary>Passo a passo e exemplo completo</summary><ol class="guide-steps"><li>Abra o arquivo no GitHub pelo link de edição e entre na sua conta, se necessário.</li><li>Altere apenas os valores do JSON, mantendo chaves, aspas, colchetes e vírgulas.</li><li>Clique em <strong>Commit changes</strong>, confirme na branch <code>main</code> e aguarde a publicação do GitHub Pages.</li><li>Volte à biblioteca e recarregue a página.</li></ol><p class="guide-note">Em um fork, edite o arquivo equivalente no seu próprio repositório. Os atalhos de edição acima apontam para a biblioteca original.</p><h3>Exemplo: comecei a ler o livro 01</h3><p>Este é um exemplo ilustrativo. Se já houver outros registros, adicione o novo objeto dentro de <code>registros</code>, separado por vírgula; não apague os antigos.</p><pre class="guide-code"><code>{
   "registros": [
     {
       "id": 1,
@@ -36,7 +36,9 @@
       "conclusao": "",
       "avaliacao": 0,
       "paginasLidas": 20,
-      "ideias": ["Minha primeira ideia"],
+      "ideias": [
+        "Uma ideia que quero investigar"
+      ],
       "citacoes": [],
       "concordo": "",
       "discordo": "",
@@ -44,7 +46,7 @@
       "relacoes": []
     }
   ]
-}</pre></details><label for="journal-filter">Livro <select class="journey-select" id="journal-filter"><option value="all">Todos os registros</option></select></label></section>
+}</code></pre><h3>O que cada campo significa</h3><dl class="guide-fields"><div><dt><code>id</code></dt><dd>Número do livro exibido no acervo (por exemplo, 1). Um registro por livro.</dd></div><div><dt><code>inicio</code></dt><dd>Data de início, no formato AAAA-MM-DD; use "" se não souber.</dd></div><div><dt><code>conclusao</code></dt><dd>Data de término, no mesmo formato. Deixe "" enquanto estiver lendo.</dd></div><div><dt><code>avaliacao</code></dt><dd>Nota inteira de 1 a 5; 0 significa sem avaliação.</dd></div><div><dt><code>paginasLidas</code></dt><dd>Total de páginas já lidas, não apenas as do dia.</dd></div><div><dt><code>ideias</code></dt><dd>Lista de ideias principais, cada uma entre aspas.</dd></div><div><dt><code>citacoes</code></dt><dd>Lista de citações curtas ou referências, com página quando possível.</dd></div><div><dt><code>concordo / discordo</code></dt><dd>Textos sobre seus pontos de acordo e discordância.</dd></div><div><dt><code>reflexoes</code></dt><dd>Seu comentário ou reflexão pessoal.</dd></div><div><dt><code>relacoes</code></dt><dd>Lista de conexões com outras leituras e experiências.</dd></div></dl><h3>Quando concluir a leitura</h3><p>Preencha <code>conclusao</code>, atualize <code>paginasLidas</code> e, se quiser, a avaliação. Em <a class="text-link" href="index.html#catalogo">progresso do acervo</a>, mova o ID de <code>lendo</code> para <code>lidos</code>. As metas mensal e anual só contam livros marcados como Lido que possuem data de conclusão no diário.</p></details><label for="journal-filter">Livro <select class="journey-select" id="journal-filter"><option value="all">Todos os registros</option></select></label></section>
 <div id="journal-entries" class="journal-grid"></div></section></main>
 <footer class="footer"><div class="shell footer-inner"><div><strong>Biblioteca.</strong><p>Uma coleção para ler, refletir e construir suas próprias ideias.</p><a href="https://github.com/sponsors/lvdamaceno" class="sponsor-link" target="_blank" rel="noopener noreferrer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-8-4.7-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.3-8 11-8 11Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Me presenteie com um livro</a></div><div><a href="index.html#catalogo">Voltar ao acervo</a></div></div><div class="shell footer-credit"><span>Desenvolvido por <a href="https://damacenotech.com.br/#" target="_blank" rel="noopener noreferrer"><img src="icons/damacenotech-icone-roxo.webp" alt="" width="28" height="28" class="footer-credit-logo">Damaceno Tech</a></span></div></footer>
 </body>

@@ -27,6 +27,18 @@ Se estiver num fork, abra o arquivo pela primeira coluna e clique no lápis no s
 
 *Capturas da versão anterior; a versão 2.0 acrescenta os recursos descritos abaixo.*
 
+## Conheça as páginas da versão 2.0
+
+| Página | O que você pode fazer |
+| --- | --- |
+| [Explorar acervo](https://lvdamaceno.github.io/biblioteca-jornada-intelectual/) | Navegar, pesquisar e filtrar os 65 livros por etapa, status, dificuldade, gênero, tema e avaliação; abrir informações e perguntas de reflexão. |
+| [Minha jornada](https://lvdamaceno.github.io/biblioteca-jornada-intelectual/dashboard.html) | Ver indicadores de leitura, metas mensal e anual, próxima obra recomendada e progresso por etapa. Inclui instruções para configurar metas. |
+| [Diário](https://lvdamaceno.github.io/biblioteca-jornada-intelectual/diario.html) | Consultar registros, datas, notas, citações, ideias e reflexões; filtrar por livro e consultar o guia de preenchimento. |
+| [Mapa do conhecimento](https://lvdamaceno.github.io/biblioteca-jornada-intelectual/mapa.html) | Explorar áreas, livros, autores, conceitos e conexões calculadas por temas compartilhados. |
+| [Linha do tempo](https://lvdamaceno.github.io/biblioteca-jornada-intelectual/linha-do-tempo.html) | Consultar as obras em ordem histórica, com filtro por etapa. |
+| [Calculadora](https://lvdamaceno.github.io/biblioteca-jornada-intelectual/calculadora.html) | Estimar o tempo total e por etapa, com base nas páginas e no ritmo de leitura. |
+| [Personalizar lista](https://lvdamaceno.github.io/biblioteca-jornada-intelectual/personalizar.html) | Copiar um prompt para gerar uma biblioteca própria com IA e ver como configurar os arquivos no GitHub. |
+
 ## Recursos
 
 - Catálogo com capas locais, resumos, buscas na Amazon Brasil, data de referência, origem, gênero, temas, dificuldade, motivo da leitura e perguntas.
@@ -38,6 +50,24 @@ Se estiver num fork, abra o arquivo pela primeira coluna e clique no lápis no s
 - Impressão ou PDF usando a função nativa do navegador; os filtros selecionados definem a lista impressa.
 - Tema claro/escuro (só a preferência visual é armazenada localmente).
 - Guia de personalização por IA, recursos offline PWA e validação automática.
+
+### Como usar os recursos do acervo
+
+- **Mais sobre esta leitura:** abra os detalhes de um livro para consultar metadados, motivo da leitura e perguntas de reflexão. A dificuldade é uma indicação editorial de 1 a 5.
+- **Estudar com IA:** copie o prompt preparado para aquela obra e cole no serviço de IA de sua escolha. O site não envia informações a nenhum modelo.
+- **Compartilhar:** use o compartilhamento do navegador ou copie o endereço direto do livro.
+- **Imprimir / salvar PDF:** aplique os filtros desejados, clique no botão e selecione **Salvar como PDF** na janela de impressão.
+- **Tema:** o visual claro original é o padrão. O botão de tema permite ativar manualmente o modo escuro; a preferência fica no navegador.
+
+## Guia rápido: como registrar uma leitura
+
+1. Encontre no acervo o número do livro (por exemplo, 01).
+2. Abra [progresso.json](https://github.com/lvdamaceno/biblioteca-jornada-intelectual/edit/main/progresso.json) e mova o ID para `lendo`.
+3. Abra [diario.json](https://github.com/lvdamaceno/biblioteca-jornada-intelectual/edit/main/diario.json), adicione um registro com o mesmo ID e preencha a data de início e as páginas já lidas.
+4. Atualize o diário conforme avança. Ao concluir, preencha a data de conclusão, a avaliação se desejar e mova o ID para `lidos` em `progresso.json`.
+5. Abra **Minha jornada** para acompanhar as metas, o tempo restante e o progresso.
+
+Em cada edição no GitHub, clique em **Commit changes**, confirme na branch `main` e aguarde a publicação. Se estiver trabalhando em um fork, edite os arquivos do seu repositório. O site não tem formulário que grave dados no GitHub — os JSONs são a fonte de verdade.
 
 ## Como controlar o status dos livros
 
@@ -58,7 +88,27 @@ Edite `progresso.json`:
 | Reler | ID em `reler` |
 | Pendente | ID ausente das três listas |
 
-Quando começar a reler o primeiro livro, mova seu ID de `reler` para `lendo`. Quando terminar, mova-o para `lidos`. Um ID não pode aparecer em mais de uma lista. Releituras ainda contam como trabalho a fazer nesta jornada, até serem concluídas.
+Quando começar a reler o primeiro livro, mova seu ID de `reler` para `lendo`:
+
+```json
+{
+  "lidos": [],
+  "reler": [2, 3, 4],
+  "lendo": [1]
+}
+```
+
+Ao concluir, mova-o para `lidos`:
+
+```json
+{
+  "lidos": [1],
+  "reler": [2, 3, 4],
+  "lendo": []
+}
+```
+
+Os exemplos são ilustrativos; preserve os demais IDs do seu arquivo. Um ID não pode aparecer em mais de uma lista. Releituras e livros em andamento ainda contam como trabalho a fazer nesta jornada, até serem concluídos.
 
 Para salvar, clique no lápis, edite o JSON, clique em **Commit changes** e publique na branch `main`. Aguarde o GitHub Pages. A página não grava progresso no navegador.
 
@@ -86,7 +136,24 @@ Edite `diario.json`. O arquivo começa vazio, sem anotações fictícias. Exempl
 }
 ```
 
-Use datas YYYY-MM-DD, nota de 1 a 5 (0 = sem nota), um registro por ID e páginas lidas da edição escolhida. Ao terminar uma obra, marque-a como Lido no progresso e preencha a data de conclusão no diário. As metas anuais e mensais contam os registros concluídos com datas no período. As páginas lidas usam a estimativa do catálogo ou o progresso registrado; não são uma medição de páginas realmente lidas sem registros.
+### Campos do diário
+
+| Campo | Como preencher |
+| --- | --- |
+| `id` | Número do livro no catálogo, sem zeros à esquerda. Um registro por ID. |
+| `inicio` | Data de início no formato AAAA-MM-DD; `""` se não souber. |
+| `conclusao` | Data de término no mesmo formato; `""` enquanto estiver lendo. |
+| `avaliacao` | Número inteiro de 1 a 5; 0 significa sem nota. |
+| `paginasLidas` | Total acumulado de páginas lidas na edição escolhida. |
+| `ideias` | Lista de ideias principais. |
+| `citacoes` | Lista de citações curtas ou referências, indicando página se possível. |
+| `concordo` / `discordo` | Textos sobre concordâncias e discordâncias. |
+| `reflexoes` | Texto livre com reflexões pessoais. |
+| `relacoes` | Lista de relações com outras leituras ou experiências. |
+
+Para adicionar outro livro, acrescente um novo objeto dentro de `registros`, separado por vírgula do anterior; não substitua os registros existentes. Para atualizar o progresso de um livro, edite o objeto que já possui seu ID. Use `[]` para listas vazias, `""` para textos ainda não preenchidos e números sem aspas.
+
+Ao terminar uma obra, marque-a como Lido no progresso e preencha a data de conclusão no diário. As metas anuais e mensais contam os registros de livros com status Lido e datas no período. As páginas lidas usam a estimativa do catálogo ou o progresso registrado; não são uma medição de páginas realmente lidas sem registros.
 
 **Privacidade:** o repositório e o site são públicos. Não coloque dados pessoais sensíveis ou anotações privadas nos JSONs. Todo dado publicado e seu histórico podem ficar visíveis.
 
@@ -102,6 +169,26 @@ Use datas YYYY-MM-DD, nota de 1 a 5 (0 = sem nota), um registro por ID e página
   "diasPorSemana": 7
 }
 ```
+
+| Campo | Significado |
+| --- | --- |
+| `mensal` | Quantidade desejada de livros concluídos por mês. |
+| `anual` | Quantidade desejada de livros concluídos no ano. |
+| `paginasPorDia` | Páginas por dia de leitura, usadas no dashboard e na calculadora. |
+| `diasPorSemana` | Dias de leitura na semana (1 a 7). |
+
+Por exemplo, para definir a meta de 2 livros por mês e 24 por ano, lendo 30 páginas em cinco dias da semana:
+
+```json
+{
+  "mensal": 2,
+  "anual": 24,
+  "paginasPorDia": 30,
+  "diasPorSemana": 5
+}
+```
+
+Use números inteiros positivos. As metas mensal e anual são independentes. Os valores no arquivo são os padrões persistentes; alterações feitas somente na calculadora são simulações e não modificam o GitHub.
 
 A calculadora soma páginas estimadas das obras, descontando o que já foi registrado para livros em andamento quando calcula o restante da jornada. A média informada serve como fallback para obras sem páginas cadastradas. A duração considera dias de leitura por semana. Não há cobrança nem serviços externos para o cálculo.
 
@@ -180,9 +267,18 @@ Abra http://localhost:8000. O protocolo file:// pode bloquear os JSONs.
 
 ```sh
 node scripts/validate.mjs
+node scripts/test.cjs
 ```
 
-A validação verifica catálogo, IDs, etapas, progresso, diário, metas, arquivos locais de capas, sintaxe JS e recursos essenciais do cache. O workflow GitHub Actions executa essas verificações a cada push ou pull request. Consulte [CONTRIBUTING.md](CONTRIBUTING.md) e [CHANGELOG.md](CHANGELOG.md).
+A validação verifica catálogo, IDs, etapas, progresso, diário, metas, arquivos locais de capas, sintaxe JS e recursos essenciais do cache. O workflow GitHub Actions executa a validação e os testes de funcionamento a cada push ou pull request. Consulte [CONTRIBUTING.md](CONTRIBUTING.md) e [CHANGELOG.md](CHANGELOG.md).
+
+## Dúvidas frequentes
+
+- **Atualizei o JSON, mas o site não mudou:** confirme se o commit foi salvo na branch que publica o site e aguarde a atualização do GitHub Pages. Recarregue a página quando estiver online.
+- **O progresso não aparece:** confira se o JSON está válido, se os IDs existem e se nenhum livro está em mais de um status.
+- **Minha meta não aumentou:** o livro deve estar em `lidos` e ter uma data de `conclusao` no diário dentro do mês ou ano atual.
+- **O tempo restante não mudou quando atualizei as páginas lidas:** além do registro no diário, o ID precisa estar em `lendo` no arquivo de progresso.
+- **Quero manter reflexões privadas:** não as publique neste repositório público; mantenha-as em um arquivo privado separado.
 
 ## Instalar como aplicativo (PWA)
 

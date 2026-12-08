@@ -187,3 +187,20 @@
  .books{display:block}.book{display:grid;grid-template-columns:60px 1fr;gap:10px;padding:9px;border:1px solid #ccc;margin:6px 0;break-inside:avoid;box-shadow:none}
  .book h4{font-size:14pt}.book .summary{color:#222!important}.shelf-top{break-after:avoid}.shelf{margin:14px 0}
 }
+
+/* Guias de uso: exemplos locais, sem formulários ou backend. */
+.guide-action{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border:1px solid var(--green);border-radius:5px;color:var(--green);background:var(--card);font-size:13px;font-weight:700;text-decoration:none;line-height:1.4}
+.guide-action:hover{box-shadow:0 0 0 2px #69857344}
+.progress-guide-actions{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin:12px 0}
+.edit-guide{margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.edit-guide summary{font-size:14px}
+.edit-guide h3,.edit-guide h4{font:700 16px/1.4 var(--serif);margin:16px 0 8px;color:var(--green)}
+.guide-steps{margin:12px 0;padding-left:20px}
+.guide-steps li{margin-bottom:6px}
+.guide-note{color:var(--muted);font-size:12px;margin:10px 0}
+.guide-fields{margin:10px 0}
+.guide-fields>div{display:grid;grid-template-columns:minmax(110px,35%) minmax(0,1fr);gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+.guide-fields dt{font-weight:700;color:var(--green)}.guide-fields dd{margin:0}
+.guide-code,.journal-guide .guide-code{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:12px;border-radius:5px;font:12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}
+@media(max-width:480px){.guide-fields>div{grid-template-columns:1fr;gap:3px}.edit-guide{padding:10px}}
+@media print{.edit-guide,.progress-guide-actions,.guide-action{display:none!important}}

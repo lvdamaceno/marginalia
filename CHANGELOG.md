@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 2.0.1 — 2026-12-08
+- Restauração do tema claro original como padrão e fundo neutro no modo escuro.
+- Guias de preenchimento de progresso, diário e metas diretamente nas páginas, com exemplos JSON e links de edição.
+- README atualizado com todas as páginas, instruções passo a passo e dúvidas frequentes.
+
 ## 2.0.0 — 2026-12-08
 - Dashboard de progresso, metas, diário e próximas leituras.
 - Metadados, perguntas para reflexão, filtros e prompts individuais de IA.
