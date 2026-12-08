@@ -1,0 +1,107 @@
+# Handoff — Biblioteca / Jornada Intelectual
+
+> Documento de continuidade técnica para manutenção por desenvolvedores ou assistentes de IA. Última revisão: 8 de dezembro de 2026. Versão funcional: 2.1.0.
+
+## 1. Projeto e objetivo
+
+- Repositório: https://github.com/lvdamaceno/biblioteca-jornada-intelectual
+- Site: https://lvdamaceno.github.io/biblioteca-jornada-intelectual/
+- Branch de publicação: `main`, raiz do repositório, via GitHub Pages.
+- Autor: Damaceno Tech — https://damacenotech.com.br/#.
+- Apoio: https://github.com/sponsors/lvdamaceno.
+- Biblioteca pessoal de 65 livros organizados em 10 etapas, voltada para clássicos, pensamento crítico, política e sociedade. Pode ser personalizada sem mudar a arquitetura.
+
+### Restrições de projeto
+
+1. Priorizar o celular: menu compacto, leitura confortável, campos grandes e navegação por toque. Manter desktop responsivo.
+2. Manter a paleta original: papel claro (`#f7f5ef`), verde escuro (`#173b33`) em destaques, dourado e cards claros. Tema escuro é opcional, neutro, e escolhido pelo usuário.
+3. Toda a aplicação deve permanecer estática, gratuita no GitHub Pages, sem backend, login, banco de dados, build obrigatório, API paga ou tokens no frontend.
+4. Os dados pessoais de leitura são editados diretamente no GitHub, não por armazenamento no navegador. Apenas a preferência visual pode persistir localmente.
+5. Não modificar o acervo nem os registros pessoais sem solicitação. Não publicar anotações sensíveis em repositório público.
+6. Manter PWA instalável, capas locais quando disponíveis, fallback de capa, links relativos (inclusive em forks/subdiretórios) e acessibilidade.
+
+## 2. Mapa de arquivos
+
+| Arquivo | Responsabilidade |
+| --- | --- |
+| [index.html](index.html) / [app.js](app.js) | Catálogo, cartões, pesquisa, filtros, detalhes, compartilhamento, prompts e calculadora |
+| [dashboard.html](dashboard.html) / [jornada.js](jornada.js) | Indicadores, metas, progresso, próximas leituras; também renderização das páginas de estudo |
+| [diario.html](diario.html) | Diário e guia de preenchimento |
+| [mapa.html](mapa.html) | Mapa de conhecimento por temas |
+| [linha-do-tempo.html](linha-do-tempo.html) | Cronologia das obras |
+| [calculadora.html](calculadora.html) | Estimativa de duração por páginas e etapas |
+| [personalizar.html](personalizar.html) / [personalizar.js](personalizar.js) | Prompt de IA e instruções de personalização com cópia local |
+| [dados.js](dados.js) | Carregamento/normalização dos dados e funções compartilhadas |
+| [livros.js](livros.js) | Catálogo (`const BOOKS = [...];`) |
+| [etapas.json](etapas.json) | Intervalos, nomes, rótulos e descrições das etapas |
+| [progresso.json](progresso.json) | IDs dos livros Lido, Lendo e Reler; ausência = Pendente |
+| [diario.json](diario.json) | Registros por livro, datas, avaliação, páginas, ideias e reflexões |
+| [metas.json](metas.json) | Meta mensal/anual, páginas por dia e dias por semana |
+| [estilo.css](estilo.css) | Estilos compartilhados, tema, impressão e regras responsivas |
+| [menu.js](menu.js) | Menu expansível, estados ARIA, fechamento por Escape/link/toque externo; filtros recolhíveis |
+| [tema.js](tema.js) | Alternância de tema claro/escuro |
+| [manifest.webmanifest](manifest.webmanifest), [pwa.js](pwa.js), [sw.js](sw.js) | Identidade do PWA, instalação, service worker e funcionamento offline |
+| `capas/`, `icons/`, `favicon.ico`, `favicon-32.png` | Imagens locais, logotipo e ícones |
+| [scripts/validate.mjs](scripts/validate.mjs), [scripts/test.cjs](scripts/test.cjs) | Validação dos dados, sintaxe, links, cache e testes funcionais |
+| [README.md](README.md), [CHANGELOG.md](CHANGELOG.md), [CONTRIBUTING.md](CONTRIBUTING.md) | Uso, histórico e contribuição |
+
+## 3. Contrato dos dados
+
+### Catálogo e etapas
+
+Os IDs devem ser inteiros, únicos e consecutivos de 1 até N. Cada livro usa título, autor, resumo, capa (local ou vazia), link Amazon, metadados e campos de estudo. A dificuldade vai de 1 a 5, e as páginas são estimativas positivas. Os intervalos inclusivos de `etapas.json` devem cobrir todos os IDs sem lacunas ou sobreposição. Ao reorganizar IDs, revisar todas as referências em progresso e diário; não associar registros antigos a obras diferentes.
+
+### Progresso, diário e metas
+
+- `progresso.json`: objeto com arrays `lidos`, `reler`, `lendo`. Um ID não deve aparecer em mais de um array. Livros fora dos arrays ficam Pendente; Reler e Lendo ainda contam no restante da jornada.
+- `diario.json`: objeto com `registros`, no máximo um por ID. Campos: `id`, `inicio`, `conclusao` (AAAA-MM-DD ou vazio), `avaliacao` (0–5), `paginasLidas`, `ideias`, `citacoes`, `concordo`, `discordo`, `reflexoes`, `relacoes`. Conclusão não pode anteceder início.
+- `metas.json`: `mensal`, `anual`, `paginasPorDia` e `diasPorSemana` (1–7), inteiros positivos. Metas contam obras concluídas com status Lido e data dentro do período. A calculadora permite simular outras configurações sem persistir arquivos.
+- Consulte o README para exemplos de preenchimento. Preserve o conteúdo existente ao editar.
+- O site não chama serviços de IA: apenas gera texto de prompts para copiar e usar externamente.
+
+## 4. Interface e PWA
+
+- Cabeçalho comum em todas as sete páginas. `menu.js` usa os IDs `menu-toggle`, `main-menu`, `theme-toggle` e `install-app` (os dois últimos são usados por seus próprios scripts).
+- Menores que 1240px: menu de toque com navegação fixa durante rolagem, expandido sob o cabeçalho. A partir de 1240px: navegação horizontal. Sem JavaScript, links permanecem visíveis.
+- Menores que 768px: filtros avançados inicialmente fechados, hero compacto sem pilha de capas decorativa; foco na leitura. Cartões do catálogo reorganizados para textos em largura total nas telas pequenas.
+- Preserve `aria-expanded`, `aria-controls`, `aria-current`, foco visível, teclado e contraste. Evite scroll horizontal da página. Permita zoom.
+- O service worker usa cache versionado (`v13` na versão 2.1.0) e caminhos relativos ao escopo. A lista `SHELL` precisa incluir novos arquivos essenciais. Ao alterar recursos da aplicação, incremente a versão e confirme a instalação/atualização offline. Capas opcionais não podem impedir a instalação.
+- Dados online são priorizados quando disponíveis, com fallback do cache offline. Não adicionar dependências remotas obrigatórias. Testar a atualização de PWA já instalado e os links em um subdiretório.
+
+## 5. Desenvolvimento, teste e publicação
+
+```sh
+git clone https://github.com/lvdamaceno/biblioteca-jornada-intelectual.git
+cd biblioteca-jornada-intelectual
+python3 -m http.server 8000
+```
+
+Abra http://localhost:8000/ (não abra por `file://`). Não é necessário instalar dependências para servir o site.
+
+```sh
+node scripts/validate.mjs
+node scripts/test.cjs
+```
+
+Validação automática: GitHub Actions, workflow **Validar biblioteca**, em push/pull request. Validar antes de commitar e verificar o resultado do workflow a seguir. Commits na branch `main` acionam a publicação pelo GitHub Pages.
+
+### Checklist de regressão
+
+- [ ] Catálogo: todos os livros, capas/fallback, pesquisa, filtros, limpeza, links de etapas e links diretos por livro.
+- [ ] Mobile em 320, 375, 390, 430 e 768 px: menu abre/fecha, página ativa, tema, instalação, sem corte/largura excedente, toque e textos legíveis.
+- [ ] Desktop em 1280 e 1440 px: menu completo, catálogo e filtros sem sobreposição.
+- [ ] Teclado: Tab, Escape, estado do botão e foco evidente.
+- [ ] Diário, metas, dashboard, mapa, linha do tempo, calculadora e personalização.
+- [ ] Tema claro e escuro; impressão/PDF; PWA novo e atualizado, online e offline.
+- [ ] Atualizar README, CHANGELOG e este handoff quando arquitetura ou operação mudar.
+
+## 6. Estado entregue e continuidade
+
+- A versão 2.1.0 introduziu o menu mobile, filtros recolhíveis, áreas de toque maiores e cartões com resumo em largura confortável; sem alteração no catálogo, no progresso, no diário ou nas metas.
+- Commit funcional: [7323222](https://github.com/lvdamaceno/biblioteca-jornada-intelectual/commit/73232225f4888b26eedea62e5b18f52f1125f048).
+- [Validação automática do commit mobile](https://github.com/lvdamaceno/biblioteca-jornada-intelectual/actions/runs/48135128117): concluída com sucesso.
+- A lógica de navegação foi exercitada com eventos simulados (abrir, Escape, toque externo, link, breakpoint, filtros e cache). A inspeção visual em aparelhos físicos/iOS e os testes de viewport do checklist continuam recomendados para a próxima revisão.
+- As imagens do README são de uma versão anterior, conforme indicação existente; atualizar com capturas mobile e desktop reais em uma próxima revisão visual.
+- Não há migração, infraestrutura adicional nem custo de hospedagem introduzido pela versão 2.1.0.
+
+Para dar continuidade, leia este arquivo e o README, consulte o estado atual de `main`, preserve os registros pessoais e aplique mudanças pequenas e verificáveis. Não recrie o projeto do zero.
