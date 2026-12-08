@@ -1,0 +1,72 @@
+[
+  {
+    "name": "Retomada do hábito de leitura",
+    "short": "Recomeço",
+    "desc": "Redescubra o prazer das narrativas que interrogam a sociedade.",
+    "first": 1,
+    "last": 6
+  },
+  {
+    "name": "Desenvolvimento do pensamento crítico",
+    "short": "Pensamento crítico",
+    "desc": "Ferramentas para investigar, argumentar e pensar com autonomia.",
+    "first": 7,
+    "last": 12
+  },
+  {
+    "name": "Literatura clássica e natureza humana",
+    "short": "Literatura",
+    "desc": "Clássicos que revelam contradições, conflitos e experiências humanas.",
+    "first": 13,
+    "last": 19
+  },
+  {
+    "name": "Fundamentos da filosofia",
+    "short": "Filosofia",
+    "desc": "Das perguntas socráticas à crítica da moral.",
+    "first": 20,
+    "last": 25
+  },
+  {
+    "name": "Política, poder e ideologias",
+    "short": "Política",
+    "desc": "Conheça diferentes concepções de poder, liberdade e legitimidade.",
+    "first": 26,
+    "last": 33
+  },
+  {
+    "name": "Sociologia e comportamento coletivo",
+    "short": "Sociologia",
+    "desc": "Uma investigação das estruturas, instituições e relações sociais.",
+    "first": 34,
+    "last": 39
+  },
+  {
+    "name": "Economia, capitalismo e desigualdade",
+    "short": "Economia",
+    "desc": "Perspectivas distintas sobre trabalho, mercados e desenvolvimento.",
+    "first": 40,
+    "last": 44
+  },
+  {
+    "name": "História, política e sociedade brasileira",
+    "short": "Brasil",
+    "desc": "A formação histórica do país e seus desafios de cidadania.",
+    "first": 45,
+    "last": 50
+  },
+  {
+    "name": "Grandes clássicos da literatura mundial",
+    "short": "Clássicos mundiais",
+    "desc": "Obras que atravessaram épocas e transformaram a literatura.",
+    "first": 51,
+    "last": 60
+  },
+  {
+    "name": "Filosofia e pensamento político avançado",
+    "short": "Aprofundamento",
+    "desc": "Grandes questões de existência, conhecimento, justiça e liberdade.",
+    "first": 61,
+    "last": 65
+  }
+]

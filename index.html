@@ -14,7 +14,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Biblioteca">
 <script defer src="livros.js"></script>
+<script defer src="dados.js"></script>
 <script defer src="app.js"></script>
+<script defer src="tema.js"></script>
 <script defer src="pwa.js"></script>
 </head>
 <body>
@@ -22,7 +24,7 @@
 <header class="topbar">
   <div class="shell top-inner">
     <a class="brand" href="#inicio"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M3 7c5-2 9-1 13 3 4-4 8-5 13-3v19c-5-2-9-1-13 2-4-3-8-4-13-2V7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M16 10v17M7 12l5 1M7 16l5 1M20 13l5-1M20 17l5-1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>Biblioteca<span class="brand-dot">.</span><small>JORNADA INTELECTUAL</small></span></a>
-    <nav class="top-actions" aria-label="Menu principal"><button type="button" id="install-app" class="install-app" hidden>Instalar app</button><a href="#catalogo" class="toplink">Explorar acervo</a><a href="calculadora.html" class="toplink">Calculadora</a><a href="personalizar.html" class="toplink">Personalizar lista</a></nav>
+    <nav class="top-actions" aria-label="Menu principal"><button type="button" id="install-app" class="install-app" hidden>Instalar app</button><a href="#catalogo" class="toplink">Explorar acervo</a><a href="dashboard.html" class="toplink">Minha jornada</a><a href="diario.html" class="toplink">Diário</a><a href="mapa.html" class="toplink">Mapa</a><a href="linha-do-tempo.html" class="toplink">Linha do tempo</a><a href="calculadora.html" class="toplink">Calculadora</a><a href="personalizar.html" class="toplink">Personalizar lista</a><button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">☾ Tema escuro</button></nav>
   </div>
 </header>
 <main id="inicio">
@@ -52,7 +54,7 @@
     <label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><input id="search" type="search" placeholder="Buscar livro ou autor..." aria-label="Buscar livro ou autor"></label>
     <label class="select-wrap"><span class="sr-only">Filtrar por etapa</span><select id="stage"><option value="all">Todas as etapas</option></select></label>
   </div>
-  <nav aria-label="Etapas da jornada" id="steps" class="steps"></nav>
+  <div class="advanced-filters"><label><span>Status</span><select id="filter-status"><option value="all">Todos</option><option value="lido">Lido</option><option value="lendo">Lendo</option><option value="reler">Reler</option><option value="pendente">Pendente</option></select></label><label><span>Dificuldade</span><select id="filter-difficulty"><option value="all">Todos</option><option value="1">Iniciante</option><option value="2">Acessível</option><option value="3">Intermediária</option><option value="4">Avançada</option><option value="5">Desafiadora</option></select></label><label><span>Gênero</span><select id="filter-genre"><option value="all">Todos</option></select></label><label><span>Tema</span><select id="filter-topic"><option value="all">Todos</option></select></label><label><span>Avaliação</span><select id="filter-rating"><option value="all">Todos</option><option value="0">Sem nota</option><option value="1">1 / 5</option><option value="2">2 / 5</option><option value="3">3 / 5</option><option value="4">4 / 5</option><option value="5">5 / 5</option></select></label></div><p class="calc-note" id="data-warning" role="status"></p><div class="catalog-tools"><button class="mini-action" id="print-list" type="button">Imprimir / salvar PDF</button><span class="calc-note">Páginas estimadas; consulte a edição escolhida.</span></div><nav aria-label="Etapas da jornada" id="steps" class="steps"></nav>
   <div class="results-bar"><span id="result-count" aria-live="polite">65 livros</span><button id="clear" hidden>Limpar filtros</button></div>
   <div id="shelves"></div>
   <noscript><p>Ative o JavaScript para visualizar a biblioteca.</p></noscript>

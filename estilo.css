@@ -103,3 +103,87 @@
 .footer-credit span{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px}
 .footer-credit a{display:inline-flex;align-items:center;gap:7px}
 .footer-credit-logo{width:28px;height:28px;object-fit:contain;border-radius:5px;flex:none}
+
+/* Formação intelectual: painéis, filtros e recursos de estudo. */
+.top-inner{flex-wrap:wrap;padding-block:12px;gap:12px}
+.top-actions{gap:8px 15px;justify-content:flex-end}
+.theme-toggle,.mini-action{color:var(--green);background:var(--card);border:1px solid var(--line);border-radius:5px;cursor:pointer;padding:7px 11px;font-size:12px;font-weight:700;line-height:1.3}
+.theme-toggle:hover,.mini-action:hover{border-color:#698573;background:#edf3ea}
+.advanced-filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px}
+.advanced-filters label{display:grid;gap:5px;font-size:12px;font-weight:700;color:var(--muted);min-width:0}
+.advanced-filters select,.journey-select{width:100%;min-width:0;height:var(--control-height);border:1px solid var(--line);border-radius:var(--control-radius);background:var(--card);color:var(--ink);font:inherit;font-size:14px;padding:0 12px}
+.catalog-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px}
+.book-info{font-size:12px;color:var(--muted);margin:5px 0 8px;line-height:1.5}
+.topic-tags{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0 10px}
+.topic-tag{font-size:11px;line-height:1.4;color:var(--green);border:1px solid #c5d3c3;background:#edf3ea;border-radius:4px;padding:3px 7px}
+.book-details{font-size:13px;color:var(--ink);margin-top:13px;border-top:1px solid var(--line);padding-top:10px}
+.book-details summary,details summary{cursor:pointer;color:var(--green);font-weight:700}
+.book-details h5{font-size:13px;margin:12px 0 4px}
+.book-details p,.book-details ol{margin:5px 0 12px}
+.book-details ol{padding-left:20px}
+.book-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.book-facts div{min-width:0;overflow-wrap:anywhere}
+.book-facts small{display:block;color:var(--muted);font-size:11px}
+.book-facts strong{font-size:12px}
+.book-rating{color:#846842;font-weight:700;font-size:12px;margin:0 0 8px}
+.status-lendo{color:#285269;background:#e4eff5;border-color:#b1cbd9}
+.journey-page{max-width:1240px}
+.metric-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.metric{min-width:0;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;gap:5px}
+.metric span,.metric small{font-size:12px;color:var(--muted)}
+.metric strong{font:400 clamp(25px,4vw,38px)/1.15 var(--serif);overflow-wrap:anywhere;color:var(--green)}
+.journey-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.journey-panel{margin-top:14px}
+.journey-page h2{font:400 26px/1.2 var(--serif);margin:0 0 12px;color:var(--green)}
+.journey-page h3{font:400 21px var(--serif)}
+.stage-progress-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px}
+.stage-progress{margin:13px 0}
+.progress-row{display:flex;align-items:flex-start;justify-content:space-between;gap:9px;margin-bottom:7px;font-size:13px}
+.progress-row span{white-space:nowrap;color:var(--muted)}
+.stage-progress progress{display:block;width:100%;height:9px;border:0;appearance:none;border-radius:8px;background:#d5ded0;overflow:hidden;color:#446f53}
+.stage-progress progress::-webkit-progress-bar{background:#d5ded0;border-radius:8px}
+.stage-progress progress::-webkit-progress-value{background:#446f53;border-radius:8px}
+.stage-progress progress::-moz-progress-bar{background:#446f53;border-radius:8px}
+.journal-guide label,.timeline-filter label{display:block;font-size:13px;font-weight:700;margin-top:15px}
+.journey-select{display:block;margin-top:6px;max-width:420px}
+.journal-guide pre{max-width:100%;overflow:auto;padding:12px;background:var(--paper);border-radius:5px;font-size:12px}
+.journal-grid{display:grid;gap:14px;margin-top:15px}
+.journal-entry,.map-node,.timeline-entry{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:20px;min-width:0;overflow-wrap:anywhere}
+.journal-text{white-space:pre-wrap}
+.map-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.map-number{display:block;font:400 32px var(--serif);color:#a26838;margin-bottom:8px}
+.map-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
+.map-links a{text-decoration:none}
+.map-node details ul{padding-left:22px}
+.timeline{margin-top:20px;display:grid;gap:12px;border-left:2px solid #a8bea8;padding-left:18px}
+.timeline-entry{display:grid;grid-template-columns:100px minmax(0,1fr);gap:14px;position:relative}
+.timeline-entry::before{content:"";position:absolute;left:-25px;top:23px;width:11px;height:11px;border-radius:50%;background:#a26838}
+.timeline-year{font:700 22px var(--serif);color:#a26838}
+.timeline-entry p{margin:5px 0}
+@media(max-width:850px){.top-actions{justify-content:flex-start}.advanced-filters{grid-template-columns:repeat(3,minmax(0,1fr))}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.advanced-filters,.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.journey-grid,.map-grid,.stage-progress-grid{grid-template-columns:1fr}.timeline-entry{grid-template-columns:1fr;gap:4px;padding:15px}.metric{padding:13px}.top-actions{gap:8px 12px}.toplink{font-size:12px}.book-facts{grid-template-columns:1fr}.book-details{font-size:12px}}
+/* Tema escuro é uma preferência local; o conteúdo permanece no GitHub. */
+:root[data-theme="dark"]{color-scheme:dark;--ink:#e7e5d9;--muted:#b5c0b4;--green:#b7d0b8;--gold:#e2b878;--paper:#182521;--line:#40534a;--card:#22352e}
+[data-theme="dark"] .topbar,[data-theme="dark"] .footer{background:#1e3029;color:var(--muted);border-color:var(--line)}
+[data-theme="dark"] .hero{background:#102c26;color:#faf5e9}
+[data-theme="dark"] .calc-result{background:#102c26;color:#faf5e9}
+[data-theme="dark"] .footer-credit{color:var(--muted);border-color:var(--line)}
+[data-theme="dark"] .reading-progress,[data-theme="dark"] .custom-note{background:#253e32;border-color:#486b52;color:var(--ink)}
+[data-theme="dark"] .progress-label,[data-theme="dark"] .progress-hint,[data-theme="dark"] .author,[data-theme="dark"] .summary,[data-theme="dark"] .source{color:var(--muted)}
+[data-theme="dark"] .steps a,[data-theme="dark"] .amazon,[data-theme="dark"] .sponsor-link,[data-theme="dark"] .topic-tag{color:var(--green);background:#263c31;border-color:#486b52}
+[data-theme="dark"] .steps a[aria-current="true"]{background:#9ab89e;color:#172c23}
+[data-theme="dark"] .mini-action:hover,[data-theme="dark"] .theme-toggle:hover{background:#304a3a}
+[data-theme="dark"] .calc-complete{color:#9fcea8}
+[data-theme="dark"] .status-lido{color:#c4e5ca;background:#2a4934;border-color:#53765b}
+[data-theme="dark"] .status-reler{color:#f0d5a4;background:#4c3c25;border-color:#947545}
+[data-theme="dark"] .status-pendente{color:#e0dfd5;background:#343c37;border-color:#656c63}
+[data-theme="dark"] .status-lendo{color:#bce3f5;background:#284653;border-color:#557786}
+[data-theme="dark"] .hero-link,[data-theme="dark"] .install-app{color:#173b33;background:var(--gold)}
+@media print{
+ :root{color-scheme:light!important;--paper:#fff!important;--card:#fff!important;--ink:#222!important;--muted:#444!important;--green:#173b33!important;--line:#ccc!important}
+ body{background:white!important;color:#222!important;font-size:11pt}
+ .topbar,.hero,.footer,.toolbar,.advanced-filters,.catalog-tools,.steps,.results-bar,.reading-progress,#backtop,.book-actions,.book-details,.topic-tags,.skip,.data-warning{display:none!important}
+ .shell{max-width:none;padding:0}.catalog{padding:0}.catalog-heading{margin-bottom:15px}
+ .books{display:block}.book{display:grid;grid-template-columns:60px 1fr;gap:10px;padding:9px;border:1px solid #ccc;margin:6px 0;break-inside:avoid;box-shadow:none}
+ .book h4{font-size:14pt}.book .summary{color:#222!important}.shelf-top{break-after:avoid}.shelf{margin:14px 0}
+}

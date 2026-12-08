@@ -1,0 +1,25 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
+const books=vm.runInNewContext(fs.readFileSync('livros.js','utf8')+';BOOKS'),steps=JSON.parse(fs.readFileSync('etapas.json','utf8'));
+const fixture={lidos:books.slice(0,1).map(b=>b.id),lendo:books.slice(1,2).map(b=>b.id),reler:books.slice(2,6).map(b=>b.id)};
+const records=books.slice(0,2).map((b,i)=>({id:b.id,inicio:'2026-12-01',conclusao:i?'':'2026-12-08',avaliacao:i?0:4,paginasLidas:20,ideias:['Teste']}));
+class E{
+ constructor(tag='div'){this.tag=tag;this.children=[];this.style={};this.className='';this.classList={add:c=>this.className+=' '+c};this.value='';this.textContent='';this.events={};this.hidden=false;this.dataset={};}
+ append(...n){this.children.push(...n)}replaceChildren(...n){this.children=n}addEventListener(type,fn){this.events[type]=fn}setAttribute(k,v){this[k]=v}removeAttribute(k){delete this[k]}querySelector(tag){return this.children.find(n=>n.tag===tag)||null}getAttribute(k){return this[k]}scrollIntoView(){}focus(){}
+}
+const count=(n,c)=>Number(n.className.split(' ').includes(c))+n.children.reduce((s,x)=>s+count(x,c),0);
+async function test(file,script,custom){
+ const html=fs.readFileSync(file,'utf8'),ids=Object.fromEntries([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],new E()]));
+ for(const [id,v] of Object.entries({'search':'','stage':'all','filter-status':'all','filter-difficulty':'all','filter-genre':'all','filter-topic':'all','filter-rating':'all','calc-pages':'20','calc-length':'300','calc-days':'7','calc-scope':'remaining','journal-filter':'all','timeline-stage':'all'}))if(ids[id])ids[id].value=v;
+ const document={getElementById:id=>ids[id]||null,createElement:t=>new E(t),querySelectorAll:()=>[]};const window={addEventListener(){}};const fetch=async(path)=>({ok:true,json:async()=>path==='progresso.json'?fixture:path==='diario.json'?{registros:records}:JSON.parse(fs.readFileSync(path,'utf8'))});
+ const errors=[];const ctx=vm.createContext({document,window,fetch,location:{hash:'',href:'https://example.com/index.html'},console:{error:(...a)=>errors.push(a),warn:(...a)=>errors.push(a)},Intl,Date,URL,Math,setTimeout,navigator:{}});
+ for(const f of ['livros.js','dados.js',script])vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f});
+ await new Promise(r=>setTimeout(r,25));assert.equal(errors.length,0,JSON.stringify(errors));await custom(ids,ctx);console.log('OK: '+file);
+}
+(async()=>{
+await test('index.html','app.js',(d,c)=>{assert.equal(count(d.shelves,'book'),books.length);assert.equal(count(d.shelves,'status-lendo'),fixture.lendo.length);assert.equal(count(d.shelves,'status-reler'),fixture.reler.length);assert.equal(count(d.shelves,'status-lido'),fixture.lidos.length);d['filter-status'].value='reler';vm.runInContext('render()',c);assert.equal(count(d.shelves,'book'),fixture.reler.length);d['filter-status'].value='all';d['filter-rating'].value='4';vm.runInContext('render()',c);assert.equal(count(d.shelves,'book'),1)});
+await test('calculadora.html','app.js',(d,c)=>{assert.equal(d['calc-book-count'].textContent,new Intl.NumberFormat('pt-BR').format(books.length-1));const expected=vm.runInContext('BOOKS.filter(b=>!readIds.has(b.id)).reduce((n,b)=>n+effectivePages(b,300,true),0)',c);assert(d['calc-page-count'].textContent.includes(new Intl.NumberFormat('pt-BR').format(expected)));assert.equal(d['calc-stages'].children.length,steps.length);d['calc-scope'].value='all';vm.runInContext('renderReadingCalculator()',c);assert.equal(d['calc-book-count'].textContent,new Intl.NumberFormat('pt-BR').format(books.length))});
+await test('dashboard.html','jornada.js',d=>{assert.equal(d['dashboard-metrics'].children.length,6);assert.equal(d['stage-progress'].children.length,steps.length);assert.equal(d['dashboard-goals'].children.length,2)});
+await test('diario.html','jornada.js',d=>{assert.equal(d['journal-entries'].children.length,records.length);d['journal-filter'].value=String(books[0].id);d['journal-filter'].events.change();assert.equal(d['journal-entries'].children.length,1)});
+await test('mapa.html','jornada.js',d=>assert.equal(d['knowledge-map'].children.length,steps.length));
+await test('linha-do-tempo.html','jornada.js',d=>{assert.equal(d.timeline.children.length,books.length);d['timeline-stage'].value='0';d['timeline-stage'].events.change();assert.equal(d.timeline.children.length,steps[0].last-steps[0].first+1)});
+})().catch(e=>{console.error(e);process.exitCode=1});

@@ -14,6 +14,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Biblioteca">
 <script defer src="personalizar.js"></script>
+<script defer src="tema.js"></script>
 <script defer src="pwa.js"></script>
 </head>
 <body class="calculator-page">
@@ -21,7 +22,7 @@
 <header class="topbar">
   <div class="shell top-inner">
     <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M3 7c5-2 9-1 13 3 4-4 8-5 13-3v19c-5-2-9-1-13 2-4-3-8-4-13-2V7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M16 10v17M7 12l5 1M7 16l5 1M20 13l5-1M20 17l5-1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>Biblioteca<span class="brand-dot">.</span><small>JORNADA INTELECTUAL</small></span></a>
-    <nav class="top-actions" aria-label="Menu principal"><button type="button" id="install-app" class="install-app" hidden>Instalar app</button><a href="index.html#catalogo" class="toplink">Explorar acervo</a><a href="calculadora.html" class="toplink">Calculadora</a><a href="personalizar.html" class="toplink" aria-current="page">Personalizar lista</a></nav>
+    <nav class="top-actions" aria-label="Menu principal"><button type="button" id="install-app" class="install-app" hidden>Instalar app</button><a href="index.html#catalogo" class="toplink">Explorar acervo</a><a href="dashboard.html" class="toplink">Minha jornada</a><a href="diario.html" class="toplink">Diário</a><a href="mapa.html" class="toplink">Mapa</a><a href="linha-do-tempo.html" class="toplink">Linha do tempo</a><a href="calculadora.html" class="toplink">Calculadora</a><a href="personalizar.html" class="toplink" aria-current="page">Personalizar lista</a><button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">☾ Tema escuro</button></nav>
   </div>
 </header>
 <main id="inicio">
@@ -51,34 +52,47 @@ const BOOKS = [
     "cover": "",
     "coverSource": "",
     "sourcePage": "",
-    "amazon": "https://www.amazon.com.br/s?k=A+Revolu%C3%A7%C3%A3o+dos+Bichos+George+Orwell"
+    "amazon": "https://www.amazon.com.br/s?k=A+Revolu%C3%A7%C3%A3o+dos+Bichos+George+Orwell",
+    "year": 1945,
+    "pages": 112,
+    "origin": "Reino Unido",
+    "genre": "Ficção política",
+    "difficulty": 1,
+    "topics": ["Poder", "Propaganda"],
+    "why": "Investigue poder e igualdade.",
+    "questions": ["Como a linguagem modifica as relações de poder?"]
   }
 ];
 
-Regras: use IDs inteiros, únicos e consecutivos, iniciando por 1. Inclua um resumo breve e original para cada livro. Gere links de busca da Amazon Brasil usando o título e o autor, com os caracteres codificados na URL. Não invente URLs de capas: se não puder verificá-las, deixe cover, coverSource e sourcePage como strings vazias. Se eu tiver imagens locais, use caminhos como "capas/01.webp". Não inclua comentários nem texto fora da declaração const BOOKS no arquivo.
+Regras: use IDs inteiros, únicos e consecutivos, iniciando por 1. Inclua um resumo breve e original para cada livro. Gere links de busca da Amazon Brasil usando o título e o autor, com os caracteres codificados na URL. Não invente URLs de capas: se não puder verificá-las, deixe cover, coverSource e sourcePage como strings vazias. Se eu tiver imagens locais, use caminhos como "capas/01.webp". Não inclua comentários nem texto fora da declaração const BOOKS no arquivo. year é o ano da primeira publicação ou composição (negativo para a.C.); pages é a estimativa de páginas, ajuste conforme a edição. Se não souber, use null. difficulty é de 1 a 5, topics e questions são listas de textos. Não invente dados: forneça referências bibliográficas quando possível. freeSearch é opcional, termos de busca no Project Gutenberg para obras possivelmente disponíveis legalmente; confirme direitos locais.
 
-2. Bloco const stages para substituir somente a lista de etapas no início de app.js. Use esta estrutura:
+2. Arquivo etapas.json COMPLETO, em JSON puro:
 
-const stages = [
+[
   {
-    name: 'Nome completo da primeira etapa',
-    short: 'Nome curto',
-    desc: 'Descrição breve da etapa.',
-    first: 1,
-    last: 5
+    "name": "Nome completo da primeira etapa",
+    "short": "Nome curto",
+    "desc": "Descrição breve da etapa.",
+    "first": 1,
+    "last": 5
   }
-];
+]
 
-Crie intervalos first/last inclusivos, consecutivos, sem lacunas ou sobreposição, que abranjam todos os IDs de livros.js. Ajuste a quantidade de etapas e seus limites à lista gerada. Não reescreva o restante de app.js.
+Crie intervalos first/last inclusivos, consecutivos, sem lacunas ou sobreposição, que abranjam todos os IDs de livros.js. Não altere app.js.
 
 3. Arquivo progresso.json, inicialmente vazio:
 
 {
   "lidos": [],
-  "reler": []
+  "reler": [],
+  "lendo": []
 }
 
-Se eu informar livros que já li ou quero reler, use os respectivos IDs da nova lista. Cada ID pode estar em apenas uma das duas listas; os demais livros serão Pendente.
+Se eu informar livros que já li ou quero reler, use os respectivos IDs da nova lista. Cada ID pode estar em apenas uma das três listas; os demais livros serão Pendente.
+
+4. Arquivo diario.json: {"registros": []}. Não invente anotações pessoais.
+
+5. Arquivo metas.json: {"mensal": 1, "anual": 12, "paginasPorDia": 20, "diasPorSemana": 7}. Ajuste o ritmo às minhas preferências.
 
 Confira antes de entregar que os IDs, etapas, sintaxe dos arquivos e links de busca estão consistentes.</textarea>
     <p id="copy-status" class="calc-note" role="status"></p>
@@ -87,8 +101,8 @@ Confira antes de entregar que os IDs, etapas, sintaxe dos arquivos e links de bu
     <p>Abra seu repositório no GitHub, selecione a branch <code>main</code> e faça as alterações abaixo. Os links de referência mostram os arquivos originais; edite os correspondentes no <strong>seu fork</strong>.</p>
     <ol class="custom-steps">
       <li><strong>Catálogo — <a href="https://github.com/lvdamaceno/biblioteca-jornada-intelectual/blob/main/livros.js" target="_blank" rel="noopener noreferrer">livros.js</a></strong><p>Abra o arquivo, clique no ícone de lápis (Edit this file), substitua todo o seu conteúdo pelo primeiro bloco gerado pela IA e clique em <strong>Commit changes</strong>. Copie apenas o código, sem as cercas de Markdown.</p></li>
-      <li><strong>Etapas — <a href="https://github.com/lvdamaceno/biblioteca-jornada-intelectual/blob/main/app.js" target="_blank" rel="noopener noreferrer">app.js</a></strong><p>Clique no lápis e substitua somente a declaração <code>const stages = [...]</code> do início do arquivo pelo segundo bloco. Mantenha todo o restante do JavaScript. Salve com <strong>Commit changes</strong>.</p></li>
-      <li><strong>Progresso — <a href="https://github.com/lvdamaceno/biblioteca-jornada-intelectual/blob/main/progresso.json" target="_blank" rel="noopener noreferrer">progresso.json</a></strong><p>Substitua o conteúdo pelo terceiro bloco e salve. A lista <code>lidos</code> define os concluídos; <code>reler</code> define os que você pretende reler. Os demais são pendentes.</p></li>
+      <li><strong>Etapas — <a href="https://github.com/lvdamaceno/biblioteca-jornada-intelectual/blob/main/etapas.json" target="_blank" rel="noopener noreferrer">etapas.json</a></strong><p>Clique no lápis e substitua todo o arquivo pelo segundo bloco JSON. Não precisa editar JavaScript. Salve com <strong>Commit changes</strong>.</p></li>
+      <li><strong>Progresso — <a href="https://github.com/lvdamaceno/biblioteca-jornada-intelectual/blob/main/progresso.json" target="_blank" rel="noopener noreferrer">progresso.json</a></strong><p>Substitua o conteúdo pelo terceiro bloco e salve. A lista <code>lidos</code> define os concluídos; <code>reler</code> define os que você pretende reler. <code>lendo</code> indica os livros em andamento. Os demais são pendentes.</p></li><li><strong>Diário e metas</strong><p>Substitua <code>diario.json</code> e <code>metas.json</code> pelo quarto e quinto blocos. Não publique anotações privadas em repositórios públicos.</p></li>
       <li><strong>Capas (opcional)</strong><p>Se quiser exibir capas, envie imagens que você tenha direito de usar à pasta <code>capas/</code> com <strong>Add file → Upload files</strong> e coloque os caminhos correspondentes em <code>livros.js</code>. Sem imagem, o site exibe uma capa tipográfica com título e autor.</p></li>
     </ol>
     <h2>4. Publique sua biblioteca</h2>
