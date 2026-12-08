@@ -327,6 +327,8 @@
 /* No iPhone, o campo de data nativo tem largura própria e ignora o width: 100%. */
 input[type="date"].journey-select{-webkit-appearance:none;appearance:none;box-sizing:border-box;width:100%;min-width:0}
 input[type="date"].journey-select::-webkit-date-and-time-value{margin:0;text-align:left}
+#mark-date.journey-select{display:flex;align-items:center;justify-content:center;text-align:center}
+#mark-date::-webkit-date-and-time-value{width:100%;text-align:center}
 @media print{#journal-editor,.edit-form,.status-editor{display:none!important}}
 .guide-action:disabled{opacity:.5}button.guide-action{cursor:pointer;font-family:inherit}
 .heat-month{font-size:10px;color:var(--muted);white-space:nowrap}
