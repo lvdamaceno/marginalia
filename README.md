@@ -12,7 +12,8 @@ Uma biblioteca estática e responsiva para acompanhar uma jornada de leitura pel
 | [`livros.js`](livros.js) | Lista de livros, autores, resumos, capas e links | [Editar livros](https://github.com/lvdamaceno/biblioteca-jornada-intelectual/edit/main/livros.js) |
 | [`app.js`](app.js) | Organização e nomes das etapas de leitura | [Editar etapas](https://github.com/lvdamaceno/biblioteca-jornada-intelectual/edit/main/app.js) |
 | [`estilo.css`](estilo.css) | Cores, tags e aparência do site | [Editar estilos](https://github.com/lvdamaceno/biblioteca-jornada-intelectual/edit/main/estilo.css) |
-| [`index.html`](index.html) | Título, textos e estrutura da página | [Editar página](https://github.com/lvdamaceno/biblioteca-jornada-intelectual/edit/main/index.html) |
+| [`index.html`](index.html) | Título, textos e estrutura da página inicial | [Editar página](https://github.com/lvdamaceno/biblioteca-jornada-intelectual/edit/main/index.html) |
+| [`calculadora.html`](calculadora.html) | Estrutura da calculadora | [Editar calculadora](https://github.com/lvdamaceno/biblioteca-jornada-intelectual/edit/main/calculadora.html) |
 
 Em um fork, abra o arquivo pela primeira coluna e clique no lápis para editar sua própria versão. Os links de edição direta apontam para o repositório original.
 
@@ -38,7 +39,8 @@ Os arquivos principais estão na raiz do repositório.
 
 | Arquivo | Finalidade |
 | --- | --- |
-| `index.html` | Estrutura da página |
+| `index.html` | Página inicial e catálogo |
+| `calculadora.html` | Página de cálculo do tempo de leitura |
 | `estilo.css` | Personalização visual e responsividade |
 | `app.js` | Etapas, busca, filtros e renderização |
 | `livros.js` | Lista de livros, autores, resumos, capas e links |
@@ -57,13 +59,13 @@ Os arquivos principais estão na raiz do repositório.
 - **Android:** abra o site no Chrome e toque em **Instalar app**, quando aparecer, ou na opção de instalação do menu.
 - **iPhone e iPad:** abra o site no Safari, toque em **Compartilhar → Adicionar à Tela de Início**.
 
-Depois do primeiro acesso online e da conclusão do cache, o catálogo, as capas locais e o último progresso disponível podem ser acessados offline. Os links externos, como os da Amazon, precisam de conexão. Ao voltar à internet, o aplicativo prioriza os arquivos atualizados do servidor, incluindo `progresso.json`.
+Depois do primeiro acesso online e da conclusão do cache, o catálogo, a calculadora, as capas locais e o último progresso disponível podem ser acessados offline. Os links externos, como os da Amazon, precisam de conexão. Ao voltar à internet, o aplicativo prioriza os arquivos atualizados do servidor, incluindo `progresso.json`.
 
 A instalação depende do suporte do navegador e de HTTPS (ou localhost em desenvolvimento). Consulte a [documentação da MDN sobre PWAs instaláveis](https://developer.mozilla.org/pt-BR/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable).
 
 ## Calculadora de tempo de leitura
 
-No fim da página, informe quantas páginas você lê por dia, a média de páginas por livro e quantos dias por semana costuma ler. A calculadora estima a duração total e de cada etapa. Selecione todos os livros ou somente os pendentes e a reler, de acordo com `progresso.json`. Os resultados são aproximados e não dependem de uma edição específica.
+No menu superior, clique em **Calculadora** para abrir a [página de cálculo](https://lvdamaceno.github.io/biblioteca-jornada-intelectual/calculadora.html). Informe quantas páginas você lê por dia, a média de páginas por livro e quantos dias por semana costuma ler. A calculadora estima a duração total e de cada etapa. Selecione todos os livros ou somente os pendentes e a reler, de acordo com `progresso.json`. Os resultados são aproximados e não dependem de uma edição específica.
 
 ## Como controlar o status dos livros
 

@@ -33,11 +33,11 @@
 @media(max-width:350px){.reading-progress{padding:13px}.progress-count{font-size:19px}.progress-percent{font-size:22px}}
 
 /* Instalação do aplicativo, quando oferecida pelo navegador. */
-.top-actions{display:flex;align-items:center;justify-content:flex-end;gap:16px;flex-wrap:wrap}.install-app{border:1px solid #173b33;background:#173b33;color:#fffefa;border-radius:5px;padding:7px 12px;font-size:13px;font-weight:700;cursor:pointer}.install-app[hidden]{display:none}.install-app:hover{background:#2b5145}@media(max-width:660px){.top-actions{gap:8px}.install-app{font-size:11px;padding:5px 8px}.top-actions:has(.install-app:not([hidden])) .toplink{display:none}}
+.top-actions{display:flex;align-items:center;justify-content:flex-end;gap:16px;flex-wrap:wrap}.install-app{border:1px solid #173b33;background:#173b33;color:#fffefa;border-radius:5px;padding:7px 12px;font-size:13px;font-weight:700;cursor:pointer}.install-app[hidden]{display:none}.install-app:hover{background:#2b5145}@media(max-width:660px){.top-actions{gap:8px}.install-app{font-size:11px;padding:5px 8px}}
 
 /* Calculadora de tempo de leitura */
-.calculator{padding-top:0;padding-bottom:64px;scroll-margin-top:20px}
-.calc-heading{margin-bottom:24px}.calc-heading h2{font:400 clamp(30px,4vw,48px)/1.08 var(--serif);margin:0 0 9px;letter-spacing:-1px}
+.calculator{padding-block:54px 64px;scroll-margin-top:20px}
+.calc-heading{margin-bottom:24px}.calc-heading h1{font:400 clamp(30px,4vw,48px)/1.08 var(--serif);margin:0 0 9px;letter-spacing:-1px}
 .calc-panel{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:clamp(16px,3vw,32px)}
 .calc-inputs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .calc-inputs label{display:grid;gap:7px;font-size:13px;font-weight:700;min-width:0}
@@ -54,3 +54,22 @@
 .calc-table .calc-complete{color:#446f53}
 @media(max-width:880px){.calc-inputs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.calculator{padding-bottom:36px}.calc-inputs{grid-template-columns:1fr}.calc-result{grid-template-columns:1fr;gap:14px;padding:16px}.calc-result>div+div{padding:14px 0 0;border-left:0;border-top:1px solid #658076}.calc-table{font-size:12px}.calc-table th,.calc-table td{padding:10px 4px}.calc-table th:first-child{width:48%}.calc-table th:nth-child(2){width:15%}}
+
+/* Controles com altura, acabamento e foco compartilhados pelas duas páginas. */
+:root{--control-height:52px;--control-radius:6px}
+.search,.select-wrap select,.calc-inputs input,.calc-inputs select{height:var(--control-height);min-height:var(--control-height);border:1px solid var(--line);border-radius:var(--control-radius);background-color:var(--card);font-size:16px;line-height:1.25;color:var(--ink)}
+.search{min-width:0}
+.search input{height:100%;padding:0;background:transparent;font-size:16px;line-height:1.25}
+.search svg{flex-shrink:0;color:var(--muted)}
+.select-wrap{min-width:0;flex:0 1 300px}
+.select-wrap select,.calc-inputs select{appearance:none;-webkit-appearance:none;padding:0 38px 0 14px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%2353675b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center}
+.calc-inputs label{display:flex;flex-direction:column;justify-content:flex-end;gap:7px}
+.calc-inputs input{padding:0 14px}
+.calc-inputs input,.calc-inputs select{font-weight:500;flex:none}
+.select-wrap select:focus-visible,.calc-inputs input:focus-visible,.calc-inputs select:focus-visible{outline:none;border-color:#698573;box-shadow:0 0 0 2px #69857344}
+.toplink{white-space:nowrap}
+.toplink[aria-current="page"]{color:var(--green);border-bottom-color:var(--green);font-weight:750}
+.calculator-page{min-height:100vh;display:flex;flex-direction:column}
+.calculator-page main{flex:1}
+@media(max-width:660px){.select-wrap{flex:auto}.calculator{padding-block:35px 45px}.top-actions{column-gap:12px;row-gap:5px}}
+@media(max-width:480px){.top-inner{flex-wrap:wrap;padding-block:12px;gap:9px}.top-actions{justify-content:flex-start;gap:12px}.calculator{padding-bottom:36px}}
