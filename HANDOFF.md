@@ -110,7 +110,6 @@ Validação automática: GitHub Actions, workflow **Validar biblioteca**, em pus
 ### Versão 2.2.0 — hábito de leitura
 
 - Lembrete padrão às 20h (America/Sao_Paulo), verificado de hora em hora; secrets `VAPID_PRIVATE_KEY` (já criado) e `PUSH_SUBSCRIPTION`.
-- Pendente: salvar o token no aparelho, ativar o lembrete, criar `PUSH_SUBSCRIPTION` e rodar o workflow **Lembrete de leitura**.
-- Gravação pela API e push real ainda não testados de ponta a ponta.
+- Configurado e testado em 8/12/2026: gravação pela API e notificação push no aparelho do autor. O envio no horário agendado ainda não foi observado.
 
 Para dar continuidade, leia este arquivo e o README, consulte o estado atual de `main`, preserve os registros pessoais e aplique mudanças pequenas e verificáveis. Não recrie o projeto do zero.
