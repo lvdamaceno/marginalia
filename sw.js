@@ -5,7 +5,7 @@ importScripts('./livros.js');
 
 const SCOPE = self.registration.scope;
 const PREFIX = 'biblioteca:' + SCOPE + ':';
-const CACHE = PREFIX + 'v1';
+const CACHE = PREFIX + 'v2';
 const SHELL = [
   './', 'index.html', 'estilo.css', 'app.js', 'livros.js', 'progresso.json',
   'manifest.webmanifest', 'pwa.js', 'icons/icon-192.png', 'icons/icon-512.png',
@@ -26,7 +26,9 @@ self.addEventListener('install', event => {
     await cache.addAll(SHELL.map(path => new Request(localURL(path), {cache: 'reload'})));
     // Capas opcionais: uma imagem ausente não deve impedir a instalação.
     const covers = [...new Set(BOOKS.map(book => book.cover).filter(Boolean).map(localURL).filter(Boolean))];
-    await Promise.allSettled(covers.map(url => cache.add(new Request(url, {cache: 'reload'}))));
+    for (let i = 0; i < covers.length; i += 8) {
+      await Promise.allSettled(covers.slice(i, i + 8).map(url => cache.add(new Request(url, {cache: 'reload'}))));
+    }
     await self.skipWaiting();
   })());
 });
@@ -39,12 +41,12 @@ self.addEventListener('activate', event => {
   })());
 });
 
-async function freshOrCached(request) {
+async function freshOrCached(request, cacheMode = 'no-cache') {
   const cache = await caches.open(CACHE);
   try {
     // Prioriza o catálogo e o progresso mais recentes quando houver conexão.
-    const response = await fetch(request, {cache: 'no-cache'});
-    if (response.ok) {
+    const response = await fetch(request, {cache: cacheMode});
+    if (response.ok && (request.destination !== 'image' || (response.headers.get('content-type') || '').startsWith('image/'))) {
       try { await cache.put(request, response.clone()); } catch { /* cache cheio ou indisponível */ }
       return response;
     }
@@ -63,5 +65,16 @@ async function freshOrCached(request) {
 self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET' || !request.url.startsWith(SCOPE)) return;
+  if (request.destination === 'image') {
+    // Mostra a capa local imediatamente e atualiza em segundo plano.
+    // As imagens usam também o cache HTTP normal para evitar baixar tudo a cada filtro.
+    const refresh = freshOrCached(request, 'default');
+    event.waitUntil(refresh.then(() => undefined).catch(() => undefined));
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE);
+      return (await cache.match(request)) || refresh;
+    })());
+    return;
+  }
   event.respondWith(freshOrCached(request));
 });
