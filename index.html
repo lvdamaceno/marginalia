@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173b33">
+<meta name="description" content="Uma jornada de leitura em 65 livros, da ficção aos grandes debates da filosofia, política, economia e sociedade.">
+<title>Biblioteca | Jornada Intelectual</title>
+<link rel="stylesheet" href="estilo.css">
+<script defer src="livros.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#catalogo">Ir para os livros</a>
+<header class="topbar">
+  <div class="shell top-inner">
+    <a class="brand" href="#inicio"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M3 7c5-2 9-1 13 3 4-4 8-5 13-3v19c-5-2-9-1-13 2-4-3-8-4-13-2V7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M16 10v17M7 12l5 1M7 16l5 1M20 13l5-1M20 17l5-1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>Biblioteca<span class="brand-dot">.</span><small>JORNADA INTELECTUAL</small></span></a>
+    <a href="#catalogo" class="toplink">Explorar acervo</a>
+  </div>
+</header>
+<main id="inicio">
+<section class="hero">
+  <div class="shell hero-inner">
+    <div class="hero-copy"><p class="eyebrow"><span></span> UM PROJETO DE FORMAÇÃO PESSOAL</p>
+    <h1>Ler é aprender<br>a <em>questionar.</em></h1>
+    <p>Uma jornada dos grandes romances às ideias que moldaram o mundo. Escolha seu próximo livro e avance no seu próprio ritmo.</p>
+    <div class="hero-stats"><div><b id="book-total">65</b><span>obras selecionadas</span></div><div><b id="stage-total">10</b><span>etapas de leitura</span></div><div><b>∞</b><span>novas perspectivas</span></div></div>
+    <a class="hero-link" href="#catalogo">Começar a explorar <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="hero-visual" aria-hidden="true"><div class="orbit"></div><div class="book-stack" id="featured"></div><span class="hero-note">FICÇÃO · FILOSOFIA · SOCIEDADE</span></div>
+  </div>
+</section>
+<section id="catalogo" class="shell catalog">
+  <div class="catalog-heading"><div><p class="kicker">O PERCURSO</p><h2>Seu próximo capítulo.</h2><p class="muted">A ordem de leitura foi pensada para avançar da ficção à teoria, do acessível ao complexo.</p></div><div class="catalog-count"><b id="book-range">01–65</b><small>ORDEM DE LEITURA</small></div></div>
+  <section class="reading-progress" aria-label="Meu progresso de leitura">
+    <div class="progress-heading">
+      <div><p class="progress-label">MEU PROGRESSO</p><p id="progress-count" class="progress-count" aria-live="polite">Carregando progresso…</p></div>
+      <strong id="progress-percent" class="progress-percent" hidden>0%</strong>
+    </div>
+    <progress id="progress-bar" max="65" value="0" aria-label="Livros concluídos" hidden></progress>
+    <p id="progress-hint" class="progress-hint">Atualize o arquivo <code>progresso.json</code> para registrar suas leituras.</p>
+  </section>
+  <div class="toolbar">
+    <label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><input id="search" type="search" placeholder="Buscar livro ou autor..." aria-label="Buscar livro ou autor"></label>
+    <label class="select-wrap"><span class="sr-only">Filtrar por etapa</span><select id="stage"><option value="all">Todas as etapas</option></select></label>
+  </div>
+  <nav aria-label="Etapas da jornada" id="steps" class="steps"></nav>
+  <div class="results-bar"><span id="result-count" aria-live="polite">65 livros</span><button id="clear" hidden>Limpar filtros</button></div>
+  <div id="shelves"></div>
+  <noscript><p>Ative o JavaScript para visualizar a biblioteca.</p></noscript>
+</section>
+</main>
+<footer class="footer"><div class="shell footer-inner"><div><strong>Biblioteca.</strong><p>Uma coleção para ler, refletir e construir suas próprias ideias.</p></div><div><p>Capas ilustrativas de edições em português. As buscas da Amazon não indicam uma edição específica.</p><a href="#inicio">Voltar ao início</a></div></div></footer>
+<button class="backtop" id="backtop" aria-label="Voltar ao início" hidden>↑</button>
+</body>
+</html>

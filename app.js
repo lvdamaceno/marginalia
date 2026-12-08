@@ -1,0 +1,63 @@
+'use strict';
+const stages=[
+  {name:'Retomada do hábito de leitura',short:'Recomeço',desc:'Redescubra o prazer das narrativas que interrogam a sociedade.',first:1,last:6},
+  {name:'Desenvolvimento do pensamento crítico',short:'Pensamento crítico',desc:'Ferramentas para investigar, argumentar e pensar com autonomia.',first:7,last:12},
+  {name:'Literatura clássica e natureza humana',short:'Literatura',desc:'Clássicos que revelam contradições, conflitos e experiências humanas.',first:13,last:19},
+  {name:'Fundamentos da filosofia',short:'Filosofia',desc:'Das perguntas socráticas à crítica da moral.',first:20,last:25},
+  {name:'Política, poder e ideologias',short:'Política',desc:'Conheça diferentes concepções de poder, liberdade e legitimidade.',first:26,last:33},
+  {name:'Sociologia e comportamento coletivo',short:'Sociologia',desc:'Uma investigação das estruturas, instituições e relações sociais.',first:34,last:39},
+  {name:'Economia, capitalismo e desigualdade',short:'Economia',desc:'Perspectivas distintas sobre trabalho, mercados e desenvolvimento.',first:40,last:44},
+  {name:'História, política e sociedade brasileira',short:'Brasil',desc:'A formação histórica do país e seus desafios de cidadania.',first:45,last:50},
+  {name:'Grandes clássicos da literatura mundial',short:'Clássicos mundiais',desc:'Obras que atravessaram épocas e transformaram a literatura.',first:51,last:60},
+  {name:'Filosofia e pensamento político avançado',short:'Aprofundamento',desc:'Grandes questões de existência, conhecimento, justiça e liberdade.',first:61,last:65}
+];
+const $=id=>document.getElementById(id);
+const el=(tag,className,txt)=>{const x=document.createElement(tag);if(className)x.className=className;if(txt!==undefined)x.textContent=txt;return x};
+const pad=n=>String(n).padStart(2,'0');
+const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const getStage=b=>stages.findIndex(s=>b.id>=s.first&&b.id<=s.last);
+let readIds=new Set();
+function parseProgress(data,books){
+  if(!data||!Array.isArray(data.lidos))throw new Error('O campo lidos deve ser uma lista.');
+  const validIds=new Set(books.map(b=>b.id));
+  if(data.lidos.some(id=>!Number.isInteger(id)||!validIds.has(id)))throw new Error('Use somente números existentes na lista.');
+  return new Set(data.lidos);
+}
+async function loadProgress(){
+  try {
+    const response=await fetch('progresso.json',{cache:'no-store'});
+    if(!response.ok)throw new Error('HTTP '+response.status);
+    readIds=parseProgress(await response.json(),BOOKS);
+    const total=BOOKS.length, count=readIds.size;
+    $('progress-count').textContent=count+' de '+total+' livros lidos';
+    $('progress-percent').textContent=(total?Math.round(count/total*100):0)+'%';
+    $('progress-percent').hidden=false;
+    $('progress-bar').max=total||1;
+    $('progress-bar').value=count;
+    $('progress-bar').hidden=false;
+    render();
+  }catch(error){
+    $('progress-count').textContent='Progresso indisponível';
+    $('progress-hint').textContent=location.protocol==='file:'?'Para exibir o progresso, abra a página usando um servidor HTTP local ou o GitHub Pages.':'Confira se progresso.json contém uma lista válida de números.';
+    console.warn('Não foi possível carregar progresso.json:',error);
+  }
+}
+function cover(b){
+  const wrapper=el('div','cover');const img=el('img');img.alt='Capa de '+b.title;img.loading='lazy';img.decoding='async';
+  const fallback=()=>{const f=el('div','fallback',b.title);f.append(el('small',null,b.author));wrapper.replaceChildren(f)};
+  img.addEventListener('error',()=>{if(b.coverSource&&img.getAttribute('src')!==b.coverSource){img.src=b.coverSource;return;}fallback();});
+  if(b.cover){img.src=b.cover;wrapper.append(img)}else if(b.coverSource){img.src=b.coverSource;wrapper.append(img)}else{fallback()}
+  return wrapper;
+}
+function makeBook(b){const card=el('article','book');card.id='livro-'+pad(b.id);card.append(cover(b));const body=el('div','book-copy');const meta=el('div','book-meta');meta.append(el('div','book-num','LIVRO '+pad(b.id)));if(readIds.has(b.id)){card.classList.add('is-read');meta.append(el('span','read-badge','✓ Lido'))}body.append(meta,el('h4',null,b.title),el('p','author',b.author),el('p','summary',b.summary));const actions=el('div','book-actions');const amazon=el('a','amazon','Ver na Amazon');amazon.href=b.amazon;amazon.target='_blank';amazon.rel='noopener noreferrer';amazon.setAttribute('aria-label','Buscar '+b.title+' na Amazon Brasil');actions.append(amazon);if(b.coverSource){const source=el('a','source','Fonte da capa');source.href=b.sourcePage||b.coverSource;source.target='_blank';source.rel='noopener noreferrer';actions.append(source);}body.append(actions);card.append(body);return card}
+function render(){const q=normalize($('search').value);const filter=$('stage').value;const found=BOOKS.filter(b=>(filter==='all'||String(getStage(b))===filter)&&(!q||normalize(b.title+' '+b.author).includes(q)||String(b.id)===q||pad(b.id)===q));$('result-count').textContent=found.length+' '+(found.length===1?'livro':'livros');$('clear').hidden=filter==='all'&&!q;$('shelves').replaceChildren();stages.forEach((stage,i)=>{const list=found.filter(b=>getStage(b)===i);if(!list.length)return;const section=el('section','shelf');section.id='etapa-'+pad(i+1);const head=el('div','shelf-top');head.append(el('div','stage-num',pad(i+1)));const titles=el('div');titles.append(el('h3',null,stage.name),el('p',null,stage.desc));head.append(titles,el('span','count',list.length+' '+(list.length===1?'livro':'livros')));const grid=el('div','books');list.forEach(b=>grid.append(makeBook(b)));section.append(head,grid);$('shelves').append(section)});if(!found.length)$('shelves').append(el('p','empty','Nenhum livro encontrado. Tente outro título, autor ou número.'));document.querySelectorAll('.steps a').forEach((a,i)=>{if(filter===String(i))a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});}
+stages.forEach((s,i)=>{const option=el('option',null,pad(i+1)+' — '+s.name);option.value=String(i);$('stage').append(option);const a=el('a',null,pad(i+1)+' · '+s.short);a.href='#etapa-'+pad(i+1);a.addEventListener('click',e=>{e.preventDefault();$('search').value='';$('stage').value='all';render();document.getElementById('etapa-'+pad(i+1))?.scrollIntoView({block:'start'});});$('steps').append(a)});
+$('search').addEventListener('input',render);$('stage').addEventListener('change',render);$('clear').addEventListener('click',()=>{$('search').value='';$('stage').value='all';render();$('search').focus()});
+$('book-total').textContent=BOOKS.length;
+$('stage-total').textContent=stages.length;
+const bookIds=BOOKS.map(b=>b.id);
+$('book-range').textContent=bookIds.length?pad(Math.min(...bookIds))+'–'+pad(Math.max(...bookIds)):'—';
+const featuredBooks=[...new Set([BOOKS[1]||BOOKS[0],BOOKS[Math.floor((BOOKS.length-1)*.4)],BOOKS[Math.floor((BOOKS.length-1)*.74)]].filter(Boolean))];
+featuredBooks.forEach(b=>{const f=el('div','feature');const c=cover(b);c.style.width='100%';c.style.height='100%';const img=c.querySelector('img');if(img)img.loading='eager';f.append(c);$('featured').append(f)});
+$('backtop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));window.addEventListener('scroll',()=>{$('backtop').hidden=window.scrollY<700},{passive:true});render();
+loadProgress();

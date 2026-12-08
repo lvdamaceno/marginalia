@@ -1,2 +1,158 @@
-# biblioteca-jornada-intelectual
-Jornada de leitura: 65 livros para formação intelectual, com progresso em JSON e catálogo personalizável.
+# Biblioteca — Jornada Intelectual
+
+Uma biblioteca estática, responsiva e personalizável, com 65 livros em 10 etapas de leitura. Desenvolvida em HTML, CSS e JavaScript puro. Sem backend, banco de dados, login, dependências ou processo de build.
+
+## Executar localmente
+
+No repositório original, execute a partir da raiz:
+
+```sh
+python3 -m http.server 8000 --directory dist
+```
+
+Se você baixou a versão para GitHub Pages, na qual o `index.html` está na raiz, use:
+
+```sh
+python3 -m http.server 8000
+```
+
+Abra [http://localhost:8000](http://localhost:8000). Abrir o HTML diretamente pelo explorador de arquivos permite ver o catálogo, mas navegadores podem bloquear a leitura de `progresso.json` pelo protocolo `file://`.
+
+## Estrutura dos arquivos
+
+Na versão exportada para GitHub Pages, os arquivos estão na raiz. No projeto original, ficam em `dist/`.
+
+| Arquivo | Finalidade |
+| --- | --- |
+| `index.html` | Estrutura da página |
+| `estilo.css` | Personalização visual e responsividade |
+| `app.js` | Etapas, busca, filtros e renderização |
+| `livros.js` | Lista de livros, autores, resumos, capas e links |
+| `progresso.json` | Números dos livros que você já leu |
+| `capas/` | Imagens locais das capas |
+| `.nojekyll` | Evita processamento desnecessário pelo Jekyll no GitHub Pages |
+
+## Como marcar os livros como lidos
+
+Não há botões para marcar leituras na página. O progresso é definido somente pelo arquivo `progresso.json`, que começa vazio:
+
+```json
+{
+  "lidos": []
+}
+```
+
+Se você já terminou os livros de números 01, 02 e 05, altere para:
+
+```json
+{
+  "lidos": [1, 2, 5]
+}
+```
+
+Os números devem ser inteiros sem zeros à esquerda, separados por vírgula. Use o número do livro exibido no catálogo, correspondente ao campo `id` em `livros.js`.
+
+A página marcará os três livros como **Lido** e calculará o total e percentual. Para desmarcar, remova o número. Para reiniciar, volte a `"lidos": []`. Números duplicados são contabilizados uma só vez; IDs inválidos fazem a página informar que o progresso não pôde ser carregado.
+
+### Alterar pelo próprio GitHub
+
+1. Abra `progresso.json` no seu repositório (em `dist/` se o projeto mantiver a estrutura original).
+2. Clique no ícone de lápis (Edit this file).
+3. Atualize a lista de IDs.
+4. Clique em **Commit changes** e salve na branch que publica o site.
+5. Após a atualização do GitHub Pages, recarregue a página.
+
+Nenhum dado é gravado pelo navegador. Todas as alterações ficam no histórico Git. Em um repositório público, o arquivo de progresso também será público.
+
+## Como personalizar a biblioteca em um fork
+
+Faça um fork do repositório no GitHub para criar a sua própria coleção. Você pode modificar os arquivos diretamente no GitHub ou clonar seu fork para editar localmente.
+
+### 1. Limpar o progresso original
+
+No seu fork, deixe `progresso.json` assim:
+
+```json
+{
+  "lidos": []
+}
+```
+
+### 2. Editar, adicionar ou remover livros
+
+Abra `livros.js`. O arquivo define uma lista JavaScript chamada `BOOKS`, com objetos de sintaxe JSON. Cada livro tem esta estrutura (exemplo ilustrativo):
+
+```js
+{
+  "id": 1,
+  "title": "A Revolução dos Bichos",
+  "author": "George Orwell",
+  "summary": "Uma fábula política sobre poder, propaganda e corrupção.",
+  "cover": "capas/01.webp",
+  "coverSource": "URL da imagem original (opcional)",
+  "sourcePage": "URL da página que identifica a capa (opcional)",
+  "amazon": "https://www.amazon.com.br/s?k=A+Revolu%C3%A7%C3%A3o+dos+Bichos+George+Orwell"
+}
+```
+
+- `id`: número único do livro, que determina sua identificação e etapa.
+- `title` e `author`: título e autor.
+- `summary`: resumo breve, preferencialmente escrito com suas próprias palavras.
+- `cover`: caminho relativo à capa que você adicionou à pasta `capas/`. Pode usar JPG, PNG ou WebP.
+- `coverSource` e `sourcePage`: links de origem da capa, opcionais; use uma string vazia se não tiver.
+- `amazon`: endereço da página ou busca na Amazon Brasil. Para gerar uma busca, use `https://www.amazon.com.br/s?k=` seguido do título e autor separados por sinais de mais ou por URL encoding.
+
+Para substituir um livro, altere os campos do objeto. Para adicionar, duplique um objeto, separe-o por vírgula e escolha um ID novo. Para excluir um livro, remova o objeto e ajuste as vírgulas. Mantenha os IDs positivos, únicos e em ordem crescente na lista.
+
+**Importante:** IDs são a referência do progresso. Se trocar o livro associado a um ID, remova esse ID de `progresso.json` caso estivesse marcado. Se renumerar a coleção, atualize também os IDs de progresso.
+
+### 3. Personalizar as etapas de leitura
+
+No início de `app.js`, encontre a lista `stages`. Cada etapa possui esta estrutura:
+
+```js
+{ 
+  name: 'Minha primeira etapa',
+  short: 'Etapa 1',
+  desc: 'Uma breve descrição da etapa.',
+  first: 1,
+  last: 5
+}
+```
+
+- `name`: título completo da seção.
+- `short`: nome curto no menu.
+- `desc`: descrição da etapa.
+- `first` e `last`: IDs inicial e final, inclusive.
+
+Organize as etapas na ordem desejada. Garanta que todo livro esteja em uma etapa e que os intervalos não se sobreponham. Se adicionar o livro 66, por exemplo, amplie a última etapa para `last: 66` ou adicione uma nova etapa.
+
+Os totais de livros e etapas e a barra de progresso são calculados automaticamente; não é necessário editar o HTML quando alterar a quantidade. As capas em destaque são escolhidas automaticamente entre as obras da coleção.
+
+### 4. Personalizar o visual
+
+Altere as variáveis de cor no começo de `estilo.css`. Você também pode trocar o nome da biblioteca, a frase de apresentação e a descrição em `index.html`.
+
+### 5. Testar antes de publicar
+
+Execute o servidor HTTP local descrito acima e confirme se:
+
+- todos os livros aparecem na etapa certa;
+- os IDs não se repetem e o progresso usa IDs existentes;
+- as capas e links funcionam;
+- busca e filtros mostram sua nova coleção.
+
+## Publicar com GitHub Pages
+
+1. Se você tiver o projeto original com pasta `dist/`, copie seu conteúdo para a raiz do repositório que será publicado. Se tiver o ZIP exportado, basta extrair os arquivos na raiz.
+2. Envie os arquivos ao seu repositório.
+3. Abra **Settings → Pages**.
+4. Em **Build and deployment**, selecione **Deploy from a branch**.
+5. Escolha a branch `main` e a pasta `/ (root)`, e clique em **Save**.
+6. Quando a publicação terminar, abra o endereço mostrado na tela de Pages.
+
+Consulte a [documentação oficial do GitHub Pages](https://docs.github.com/pt/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) e [como criar um fork](https://docs.github.com/pt/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo).
+
+## Conteúdo e direitos
+
+As capas são imagens ilustrativas de edições em português, pertencentes a seus respectivos titulares, com referência de origem no catálogo. Ao personalizar ou publicar um fork, utilize imagens que você tenha direito de usar. Os resumos são originais; os links da Amazon são buscas por título e autor, sem garantia de preço ou disponibilidade.
